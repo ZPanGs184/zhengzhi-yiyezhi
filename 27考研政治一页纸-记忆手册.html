@@ -22,7 +22,31 @@
   --blue:#1f6fa0; --blue-bg:#e8f2f8;
   --green:#2e8b57; --green-bg:#e9f5ee;
   --mask:#c8bfb0;
+  --white:#fff; --topbar:#fffdfa; --card2:#fff;
 }
+/* 护眼纸主题 */
+html[data-theme="paper"]{
+  --bg:#f2ecdf; --card:#fbf7ec; --line:#ddd2bb;
+  --ink:#3a3428; --sub:#8b816c;
+  --red:#b04a38; --red-bg:#f6e6e0;
+  --orange:#b05c1a; --orange-bg:#f4e8d5;
+  --blue:#2f6a8a; --blue-bg:#e3edf1;
+  --green:#3f7d5a; --green-bg:#e4efe7;
+  --mask:#cfc3a8;
+  --white:#fbf7ec; --topbar:#f6f0e2; --card2:#fbf7ec;
+}
+/* 夜间护眼主题 */
+html[data-theme="dark"]{
+  --bg:#1e232b; --card:#262c36; --line:#3a414d;
+  --ink:#d8dde4; --sub:#9299a3;
+  --red:#e0665a; --red-bg:#3a2a2a;
+  --orange:#e0964d; --orange-bg:#3a3126;
+  --blue:#6fa8c9; --blue-bg:#26333d;
+  --green:#6fbf92; --green-bg:#263630;
+  --mask:#4a4f58;
+  --white:#262c36; --topbar:#262c36; --card2:#262c36;
+}
+
 *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
 html{scroll-behavior:smooth;}
 body{margin:0; background:var(--bg); color:var(--ink);
@@ -32,19 +56,23 @@ a{color:var(--blue); text-decoration:none;}
 a:hover{text-decoration:underline;}
 
 /* 顶部 */
-.topbar{z-index:50; background:#fffdfa;
+.topbar{z-index:50; background:var(--topbar);
   border-bottom:1px solid var(--line); padding:10px 14px;
   display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
 .topbar .title{font-weight:700; font-size:16px;}
 .topbar .sub{font-size:12px; color:var(--sub);}
 .topbar .filter{display:flex; gap:6px; flex-wrap:wrap; margin-left:auto;}
-.chip{border:1px solid var(--line); background:#fff; border-radius:999px;
+.chip{border:1px solid var(--line); background:var(--card2); border-radius:999px;
   padding:3px 12px; font-size:12px; cursor:pointer; color:var(--sub);}
 .chip.on{background:var(--red); color:#fff; border-color:var(--red); font-weight:600;}
 .mtoggle{border:1px solid var(--orange); background:var(--orange-bg); border-radius:999px;
-  padding:4px 14px; font-size:13px; cursor:pointer; color:#9a4c12; font-weight:700;
+  padding:4px 14px; font-size:13px; cursor:pointer; color:var(--orange); font-weight:700;
   white-space:nowrap;}
 .mtoggle:active{opacity:.8;}
+/* 主题切换按钮 */
+.themebtn{border:1px solid var(--line); background:var(--card2); border-radius:999px;
+  padding:4px 12px; font-size:12px; cursor:pointer; color:var(--sub); white-space:nowrap;}
+.themebtn:active{opacity:.8;}
 
 /* 布局 */
 .wrap{max-width:980px; margin:0 auto; padding:14px;}
@@ -93,9 +121,9 @@ li{margin:3px 0;}
 /* 口诀块 */
 .mn{background:var(--orange-bg); border-left:4px solid var(--orange);
   border-radius:6px; padding:8px 12px; margin:8px 0; font-weight:700;
-  color:#9a4c12; font-size:15px;}
+  color:var(--orange); font-size:15px;}
 .mn .lbl{font-weight:800; color:var(--orange); margin-right:6px; font-size:13px;}
-.mn-r{background:var(--red-bg); border-left-color:var(--red); color:#9a2f25;}
+.mn-r{background:var(--red-bg); border-left-color:var(--red); color:var(--red);}
 .mn-r .lbl{color:var(--red);}
 .mn .kpdf{display:block;opacity:.78;font-size:13px;font-weight:600;margin-top:3px;}
 
@@ -110,16 +138,16 @@ li{margin:3px 0;}
 /* 遮蔽自测 */
 .mask{background:var(--mask); color:transparent; border-radius:4px;
   padding:0 5px; cursor:pointer; transition:background .15s, color .15s;
-  border-bottom:2px solid #b7ad9e;}
-.mask:hover{background:#d8cfc2;}
-.mask.show{background:var(--orange-bg); color:#9a4c12; font-weight:700;
+  border-bottom:2px solid var(--line);}
+.mask:hover{background:var(--line);}
+.mask.show{background:var(--orange-bg); color:var(--orange); font-weight:700;
   border-bottom-color:var(--orange);}
 
 /* 会议卡 */
-.mtg{border-left:4px solid var(--red); background:#fffdfa; border-radius:10px;
+.mtg{border-left:4px solid var(--red); background:var(--card); border-radius:10px;
   padding:10px 12px; margin:8px 0; box-shadow:0 1px 3px rgba(0,0,0,.04);}
 .mtg-head{display:flex; align-items:baseline; gap:8px; cursor:pointer; user-select:none;}
-.mtg-name{font-weight:800; font-size:15px; color:#8c2a1f;}
+.mtg-name{font-weight:800; font-size:15px; color:var(--red);}
 .mtg-year{color:var(--sub); font-size:13px; white-space:nowrap;}
 .mtg-tag{font-size:11px; color:#fff; border-radius:4px; padding:1px 7px;
   background:var(--blue);}
@@ -148,14 +176,14 @@ li{margin:3px 0;}
 /* ===== 答题模块 ===== */
 #quizApp{margin:20px 0; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px;}
 #quizApp .q-bar{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:14px;}
-#quizApp .q-chip{border:1px solid var(--line); background:#fff; border-radius:999px; padding:4px 13px; font-size:13px; cursor:pointer; color:var(--sub);}
+#quizApp .q-chip{border:1px solid var(--line); background:var(--card2); border-radius:999px; padding:4px 13px; font-size:13px; cursor:pointer; color:var(--sub);}
 #quizApp .q-chip.on{background:var(--blue); color:#fff; border-color:var(--blue); font-weight:600;}
 #quizApp .q-toolbar{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:12px;}
-#quizApp .qbtn{border:1px solid var(--line); background:#fff; border-radius:8px; padding:6px 12px; font-size:13px; cursor:pointer; color:var(--ink);}
+#quizApp .qbtn{border:1px solid var(--line); background:var(--card2); border-radius:8px; padding:6px 12px; font-size:13px; cursor:pointer; color:var(--ink);}
 #quizApp .qbtn:hover{background:var(--blue-bg);}
 #quizApp .qbtn.primary{background:var(--red); color:#fff; border-color:var(--red);}
 #quizApp .qbtn.active{background:var(--orange-bg); border-color:var(--orange); color:#9a4c12; font-weight:600;}
-.q-card{background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px; margin-bottom:12px;}
+.q-card{background:var(--card2); border:1px solid var(--line); border-radius:12px; padding:16px; margin-bottom:12px;}
 .q-meta{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:8px; font-size:12px; color:var(--sub);}
 .q-badge{font-weight:700; color:#fff; border-radius:4px; padding:1px 8px; font-size:11px;}
 .q-badge.dan{background:var(--blue);}
@@ -178,13 +206,13 @@ li{margin:3px 0;}
 .q-empty{text-align:center; color:var(--sub); padding:30px 0;}
 .q-star{cursor:pointer; font-size:20px; color:var(--sub); border:none; background:none; padding:0 4px;}
 .q-star.starred{color:var(--orange);}
-.q-panel{display:none; background:#fff; border:1px solid var(--line); border-radius:10px; padding:12px; margin-top:10px;}
+.q-panel{display:none; background:var(--card2); border:1px solid var(--line); border-radius:10px; padding:12px; margin-top:10px;}
 .q-panel.show{display:block;}
 .q-list-item{padding:8px 10px; border-bottom:1px dashed var(--line); cursor:pointer; font-size:13px;}
 .q-list-item:hover{background:var(--blue-bg);}
 .q-list-item .qid{color:var(--blue); font-weight:700; margin-right:6px;}
 /* 错题/重点 完整展示 */
-.q-list-card{background:#fff; border:1px solid var(--line); border-radius:10px; padding:12px; margin-bottom:10px;}
+.q-list-card{background:var(--card2); border:1px solid var(--line); border-radius:10px; padding:12px; margin-bottom:10px;}
 .q-list-card .q-meta{margin-bottom:8px;}
 .q-list-card .q-stem{font-size:15px; line-height:1.7; margin:8px 0; font-weight:500;}
 .q-list-card .q-opts{gap:6px;}
@@ -199,8 +227,8 @@ li{margin:3px 0;}
   .q-stem{font-size:15px;}
 }
 
-.tabbar{position:sticky; top:0; z-index:49; background:#fffdfa; border-bottom:1px solid var(--line); display:flex; gap:6px; padding:8px 14px;}
-.tabbar .tab{flex:1; border:1px solid var(--line); background:#fff; border-radius:8px; padding:9px 0; font-size:14px; font-weight:700; cursor:pointer; color:var(--sub); text-align:center;}
+.tabbar{position:sticky; top:0; z-index:49; background:var(--topbar); border-bottom:1px solid var(--line); display:flex; gap:6px; padding:8px 14px;}
+.tabbar .tab{flex:1; border:1px solid var(--line); background:var(--card2); border-radius:8px; padding:9px 0; font-size:14px; font-weight:700; cursor:pointer; color:var(--sub); text-align:center;}
 .tabbar .tab.on{background:var(--red); color:#fff; border-color:var(--red);}
 .tabbar .tab.tj.on{background:#7a6fa0; border-color:#7a6fa0;}
 </style>
@@ -220,6 +248,7 @@ li{margin:3px 0;}
     <button class="chip" data-f="qt">其他</button>
   </div>
   <button class="mtoggle" id="maskToggle" title="一键显示/隐藏所有遮挡答案，不影响当前分类">👁 遮挡：开</button>
+  <button class="themebtn" id="themeBtn" title="切换配色（原色 / 护眼纸 / 夜间）">🌞 原色</button>
 </div>
 
 <div class="tabbar">
@@ -1501,6 +1530,44 @@ li{margin:3px 0;}
 
 </section>
 <script>
+// ===== 配色主题切换（原色 / 护眼纸 / 夜间）=====
+(function(){
+  var THEMES = ['default','paper','dark'];
+  var LABELS = {default:'🌞 原色', paper:'📖 护眼纸', dark:'🌙 夜间'};
+  var KEY = 'zhengzhi_theme';
+  function current(){
+    var t = localStorage.getItem(KEY);
+    return (THEMES.indexOf(t)>=0) ? t : 'default';
+  }
+  function apply(t){
+    document.documentElement.setAttribute('data-theme', t==='default'?'':t);
+    var btn = document.getElementById('themeBtn');
+    if(btn) btn.textContent = LABELS[t];
+    // 同步顶部状态栏色
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if(meta){
+      var colors = {default:'#c0392b', paper:'#b04a38', dark:'#1e232b'};
+      meta.setAttribute('content', colors[t]);
+    }
+  }
+  // 提前应用，避免闪白
+  var t0 = current();
+  document.documentElement.setAttribute('data-theme', t0==='default'?'':t0);
+  document.addEventListener('DOMContentLoaded', function(){
+    apply(t0);
+    var btn = document.getElementById('themeBtn');
+    if(btn){
+      btn.addEventListener('click', function(){
+        var t = current();
+        var idx = THEMES.indexOf(t);
+        var next = THEMES[(idx+1) % THEMES.length];
+        localStorage.setItem(KEY, next);
+        apply(next);
+      });
+    }
+  });
+})();
+
 // 遮蔽条点击显示
 document.addEventListener('click', function(e){
   if(e.target.classList && e.target.classList.contains('mask')){
