@@ -183,6 +183,16 @@ li{margin:3px 0;}
 .q-list-item{padding:8px 10px; border-bottom:1px dashed var(--line); cursor:pointer; font-size:13px;}
 .q-list-item:hover{background:var(--blue-bg);}
 .q-list-item .qid{color:var(--blue); font-weight:700; margin-right:6px;}
+/* 错题/重点 完整展示 */
+.q-list-card{background:#fff; border:1px solid var(--line); border-radius:10px; padding:12px; margin-bottom:10px;}
+.q-list-card .q-meta{margin-bottom:8px;}
+.q-list-card .q-stem{font-size:15px; line-height:1.7; margin:8px 0; font-weight:500;}
+.q-list-card .q-opts{gap:6px;}
+.q-list-card .q-opt{padding:7px 10px; font-size:14px;}
+.q-list-card .q-exp{display:block; margin:10px 0 0; font-size:13px;}
+.q-del{border:none; background:var(--red-bg); color:var(--red); border-radius:6px; padding:4px 10px; font-size:12px; cursor:pointer; font-weight:700;}
+.q-del:hover{background:var(--red); color:#fff;}
+.q-list-head{display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px; margin-bottom:8px;}
 
 @media (max-width:600px){
   #quizApp{padding:12px;}
@@ -1742,7 +1752,9 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
       panel.classList.add('show');
       return;
     }
-    var html = '<div style="font-weight:700;margin-bottom:8px;">'+(type==='wrong'?'错题本':'重点标记')+'（'+list.length+'）</div>';
+    var title = type==='wrong' ? '错题本' : '重点标记';
+    var html = '<div class="q-list-head"><span style="font-weight:700;">'+title+'（'+list.length+'）</span>' +
+      '<button class="qbtn" id="qCloseList">关闭</button></div>';
     list.forEach(function(k){
       var parts = k.split('_');
       var m = parts[0];
@@ -1751,11 +1763,34 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
       var q = null;
       for(var i=0;i<d.length;i++){ if(d[i].id===id){ q=d[i]; break; } }
       if(!q) return;
-      var text = m==='choice' ? q.stem : q.statement;
-      text = text.length>40 ? text.slice(0,40)+'…' : text;
-      html += '<div class="q-list-item" data-goto="'+k+'"><span class="qid">#'+id+'</span>'+text+'</div>';
+
+      var meta;
+      if(m==='choice'){
+        var badge = q.type === '单选' ? 'q-badge dan' : 'q-badge duo';
+        meta = '<div class="q-meta"><span class="'+badge+'">'+q.type+'</span><span>来源：'+q.source+'</span><span>分类：'+q.chapterName+'</span><span>#'+q.id+'</span></div>';
+      } else {
+        meta = '<div class="q-meta"><span class="q-badge" style="background:#7a6fa0;">判断题</span><span>分类：'+q.categoryName+'</span><span>#'+q.id+'</span></div>';
+      }
+
+      var body = '';
+      if(m==='choice'){
+        body = '<div class="q-stem">'+q.stem+'</div><div class="q-opts">';
+        ['A','B','C','D'].forEach(function(letter){
+          if(q.options[letter] === undefined) return;
+          var right = q.answer.indexOf(letter)>=0 ? ' right' : '';
+          body += '<div class="q-opt'+right+'"><span class="lt">'+letter+'</span><span>'+q.options[letter]+'</span></div>';
+        });
+        body += '</div>';
+        body += '<div class="q-exp"><span class="exp-ans">正确答案：'+q.answer+'</span><br>'+(q.explanation||'（无解析）')+'</div>';
+      } else {
+        var rightTxt = q.correct ? '正确' : '错误';
+        body = '<div class="q-stem">「'+q.statement+'」</div>';
+        body += '<div class="q-exp"><span class="exp-ans">本题说法：'+rightTxt+'</span><br>'+(q.explanation||'（无解析）')+'</div>';
+      }
+
+      html += '<div class="q-list-card">' + meta + body +
+        '<div style="margin-top:8px;text-align:right;"><button class="q-del" data-del="'+k+'" data-type="'+type+'">🗑️ 删除</button></div></div>';
     });
-    html += '<div style="margin-top:8px;"><button class="qbtn" id="qCloseList">关闭</button></div>';
     panel.innerHTML = html;
     panel.classList.add('show');
   }
@@ -1797,6 +1832,19 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
     if(t.id==='qWrongList'){ showList('wrong'); return; }
     if(t.id==='qStarList'){ showList('star'); return; }
     if(t.id==='qCloseList'){ document.getElementById('qListPanel').classList.remove('show'); return; }
+
+    // 删除错题/重点记录
+    if(t.classList && t.classList.contains('q-del')){
+      var dk = t.getAttribute('data-del');
+      var dt = t.getAttribute('data-type');
+      if(dt==='wrong'){
+        if(answered[dk]) answered[dk].correct = true; // 从错题本移除（保留做题记录，标记为不再错）
+      } else if(dt==='star'){
+        starred[dk] = false;
+      }
+      save(); updateCounts(); showList(dt);
+      return;
+    }
     if(t.id==='qReset'){
       if(confirm('确定重置全部做题记录和标记吗？')){
         answered={}; starred={}; tempSel={}; save();
@@ -1868,25 +1916,7 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
       return;
     }
 
-    // 列表跳转
-    if(t.classList && t.classList.contains('q-list-item')){
-      var gk = t.getAttribute('data-goto');
-      var parts = gk.split('_');
-      var m = parts[0];
-      var id = parseInt(parts[1]);
-      if(m!==mode){
-        mode = m;
-        document.getElementById('modeChoice').classList.toggle('on', mode==='choice');
-        document.getElementById('modeJudge').classList.toggle('on', mode==='judge');
-        curCat='all';
-        renderChips();
-      }
-      buildList();
-      for(var i=0;i<curList.length;i++){ if(curList[i].id===id){ curIndex=i; break; } }
-      document.getElementById('qListPanel').classList.remove('show');
-      render();
-      return;
-    }
+    // 列表跳转已废弃：改为完整展示，无需跳转
   });
 
   renderChips(); buildList(); render(); updateCounts();
