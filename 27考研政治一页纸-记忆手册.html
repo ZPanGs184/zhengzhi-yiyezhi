@@ -1756,7 +1756,7 @@ document.addEventListener('click', function(e){
   <div class="q-bar" id="qChips"></div>
 
   <div class="q-toolbar">
-    <button class="qbtn primary" id="qShuffle">🔀 打乱顺序</button>
+    <button class="qbtn primary" id="qShuffle">🔀 随机抽题</button>
     <button class="qbtn" id="qPrev">← 上一题</button>
     <button class="qbtn" id="qNext">下一题 →</button>
     <button class="qbtn" id="qWrongList">📕 错题本 <span id="qWrongCount" style="color:var(--red);font-weight:700;"></span></button>
@@ -2000,7 +2000,15 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
       return;
     }
 
-    if(t.id==='qShuffle'){ buildList(); curList = shuffle(curList); curIndex=0; render(); return; }
+    if(t.id==='qShuffle'){
+      // 随机抽一道没做过的题：只随机跳转，不打乱列表顺序，保证上/下一题按题号顺序走
+      buildList();
+      if(curList.length){
+        curIndex = Math.floor(Math.random() * curList.length);
+        render();
+      }
+      return;
+    }
     if(t.id==='qPrev'){ curIndex--; render(); return; }
     if(t.id==='qNext'){ curIndex++; render(); return; }
     if(t.id==='qWrongList'){ showList('wrong'); return; }
