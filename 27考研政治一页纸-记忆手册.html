@@ -1820,23 +1820,27 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
     var d = data();
     if(curCat === 'all') curList = d.slice();
     else curList = d.filter(function(q){ return String(q.chapter||q.category) === String(curCat); });
+    // 随机刷题：排除已做过的题
+    curList = curList.filter(function(q){ return !answered[key(q.id)]; });
+    return curList;
   }
 
   function renderChips(){
     var el = document.getElementById('qChips');
     var c = cats();
     var keys = Object.keys(c);
-    var html = '<button class="q-chip'+(curCat==='all'?' on':'')+'" data-cat="all">全部'+(mode==='choice'?'（141）':'（232）')+'</button>';
+    var remain = function(list){ return list.filter(function(q){ return !answered[key(q.id)]; }).length; };
+    var html = '<button class="q-chip'+(curCat==='all'?' on':'')+'" data-cat="all">全部（'+remain(data())+'）</button>';
     keys.forEach(function(k){
-      var cnt = data().filter(function(q){ return String(q.chapter||q.category)===String(k); }).length;
-      html += '<button class="q-chip'+(curCat===String(k)?' on':'')+'" data-cat="'+k+'">'+c[k]+'（'+cnt+'）</button>';
+      var sub = data().filter(function(q){ return String(q.chapter||q.category)===String(k); });
+      html += '<button class="q-chip'+(curCat===String(k)?' on':'')+'" data-cat="'+k+'">'+c[k]+'（'+remain(sub)+'）</button>';
     });
     el.innerHTML = html;
   }
 
   function render(){
     var body = document.getElementById('qBody');
-    if(!curList.length){ body.innerHTML = '<div class="q-empty">该分类暂无题目</div>'; return; }
+    if(!curList.length){ body.innerHTML = '<div class="q-empty">该分类已全部做完 🎉（点「🔄 重置」可重新开始）</div>'; return; }
     if(curIndex < 0) curIndex = 0;
     if(curIndex >= curList.length) curIndex = curList.length - 1;
     var q = curList[curIndex];
@@ -1996,9 +2000,14 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
       return;
     }
 
-    if(t.id==='qShuffle'){ curList = shuffle(curList); curIndex=0; render(); return; }
+    if(t.id==='qShuffle'){ buildList(); curList = shuffle(curList); curIndex=0; render(); return; }
     if(t.id==='qPrev'){ curIndex--; render(); return; }
-    if(t.id==='qNext'){ curIndex++; render(); return; }
+    if(t.id==='qNext'){
+      var qqNext = curList[curIndex];
+      if(qqNext && answered[key(qqNext.id)]){ curList.splice(curIndex,1); if(curIndex>=curList.length) curIndex=curList.length-1; }
+      else curIndex++;
+      render(); return;
+    }
     if(t.id==='qWrongList'){ showList('wrong'); return; }
     if(t.id==='qStarList'){ showList('star'); return; }
     if(t.id==='qCloseList'){ document.getElementById('qListPanel').classList.remove('show'); return; }
@@ -2036,9 +2045,12 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
       var k = key(q.id);
       var sel = tempSel[k] || [];
       if(sel.length){
-        answered[k] = {correct: (sel.slice().sort().join('') === q.answer.split('').sort().join('')), selected: sel.slice()};
+        var correct = (sel.slice().sort().join('') === q.answer.split('').sort().join(''));
+        answered[k] = {correct: correct, selected: sel.slice()};
         delete tempSel[k];
-        save(); updateCounts(); render();
+        save(); updateCounts();
+        if(correct){ curList.splice(curIndex,1); if(curIndex>=curList.length) curIndex=curList.length-1; }
+        render();
       }
       return;
     }
@@ -2051,8 +2063,11 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
       var letter = opt.getAttribute('data-letter');
       if(!answered[k2]){
         if(q2.type==='单选'){
-          answered[k2] = {correct: (letter===q2.answer), selected:[letter]};
-          save(); updateCounts(); render();
+          var singleCorrect = (letter===q2.answer);
+          answered[k2] = {correct: singleCorrect, selected:[letter]};
+          save(); updateCounts();
+          if(singleCorrect){ curList.splice(curIndex,1); if(curIndex>=curList.length) curIndex=curList.length-1; }
+          render();
         } else {
           // 多选：切换临时选择
           var sel = tempSel[k2] || [];
@@ -2074,14 +2089,11 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
         var correct = (val===(qq.correct?'正确':'错误'));
         answered[kk] = {correct: correct, selected:[val]};
         save(); updateCounts();
-        if(correct && curIndex < curList.length - 1){
-          // 答对自动跳下一题
-          curIndex++;
-          render();
-        } else {
-          // 答错停留显示解析
-          render();
+        if(correct){
+          curList.splice(curIndex,1);
+          if(curIndex >= curList.length) curIndex = curList.length - 1;
         }
+        render();
       }
       return;
     }
