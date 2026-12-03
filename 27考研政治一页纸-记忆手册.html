@@ -183,6 +183,8 @@ li{margin:3px 0;}
 #quizApp .qbtn{border:1px solid var(--line); background:var(--card2); border-radius:8px; padding:6px 12px; font-size:13px; cursor:pointer; color:var(--ink);}
 #quizApp .qbtn:hover{background:var(--blue-bg);}
 #quizApp .qbtn.primary{background:var(--red); color:#fff; border-color:var(--red);}
+#quizApp .qbtn.rand-on{background:var(--blue); color:#fff; border-color:var(--blue); font-weight:700; animation:qRandPulse 1.2s ease-in-out infinite;}
+@keyframes qRandPulse{0%,100%{box-shadow:0 0 0 0 rgba(59,130,246,.5);}50%{box-shadow:0 0 0 6px rgba(59,130,246,0);}}
 #quizApp .qbtn.active{background:var(--orange-bg); border-color:var(--orange); color:#9a4c12; font-weight:600;}
 .q-card{background:var(--card2); border:1px solid var(--line); border-radius:12px; padding:16px; margin-bottom:12px;}
 .q-meta{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:8px; font-size:12px; color:var(--sub);}
@@ -1783,6 +1785,8 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
   var curList = [];
   var curIndex = 0;
   var curCat = 'all';
+  var randomMode = false;
+  var randomOrder = [];
   var answered = {};   // key -> {correct, selected}
   var starred = {};    // key -> true
   var tempSel = {};    // key -> [letters] 多选临时选择
@@ -1985,8 +1989,9 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
       mode = t.id==='modeChoice' ? 'choice' : 'judge';
       document.getElementById('modeChoice').classList.toggle('on', mode==='choice');
       document.getElementById('modeJudge').classList.toggle('on', mode==='judge');
-      curCat='all'; curIndex=0;
+      curCat='all'; curIndex=0; randomMode=false; randomOrder=[];
       document.getElementById('qListPanel').classList.remove('show');
+      var sbMode = document.getElementById('qShuffle'); if(sbMode){ sbMode.classList.remove('rand-on'); sbMode.textContent='🔀 随机抽题'; }
       renderChips(); buildList(); render(); updateCounts();
       return;
     }
@@ -1994,23 +1999,41 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
     var chip = findParent(t, 'q-chip');
     if(chip && chip.hasAttribute('data-cat')){
       curCat = chip.getAttribute('data-cat');
-      curIndex = 0;
+      curIndex = 0; randomMode=false; randomOrder=[];
       document.getElementById('qListPanel').classList.remove('show');
+      var sbCat = document.getElementById('qShuffle'); if(sbCat){ sbCat.classList.remove('rand-on'); sbCat.textContent='🔀 随机抽题'; }
       renderChips(); buildList(); render();
       return;
     }
 
     if(t.id==='qShuffle'){
-      // 随机抽一道没做过的题：只随机跳转，不打乱列表顺序，保证上/下一题按题号顺序走
       buildList();
-      if(curList.length){
-        curIndex = Math.floor(Math.random() * curList.length);
-        render();
+      randomMode = !randomMode;
+      var btn = document.getElementById('qShuffle');
+      if(randomMode){
+        randomOrder = shuffle(curList.map(function(_,i){ return i; }));
+        curIndex = 0;
+        btn.classList.add('rand-on');
+        btn.textContent = '🎲 随机模式：开（再点关闭）';
+      } else {
+        randomOrder = [];
+        curIndex = 0;
+        btn.classList.remove('rand-on');
+        btn.textContent = '🔀 随机抽题';
       }
+      render();
       return;
     }
-    if(t.id==='qPrev'){ curIndex--; render(); return; }
-    if(t.id==='qNext'){ curIndex++; render(); return; }
+    if(t.id==='qPrev'){
+      if(randomMode){ var pi = randomOrder.indexOf(curIndex); if(pi>0){ curIndex = randomOrder[pi-1]; } }
+      else curIndex--;
+      render(); return;
+    }
+    if(t.id==='qNext'){
+      if(randomMode){ var ni = randomOrder.indexOf(curIndex); if(ni>=0 && ni<randomOrder.length-1){ curIndex = randomOrder[ni+1]; } }
+      else curIndex++;
+      render(); return;
+    }
     if(t.id==='qWrongList'){ showList('wrong'); return; }
     if(t.id==='qStarList'){ showList('star'); return; }
     if(t.id==='qCloseList'){ document.getElementById('qListPanel').classList.remove('show'); return; }
@@ -2052,7 +2075,7 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
         answered[k] = {correct: correct, selected: sel.slice()};
         delete tempSel[k];
         save(); updateCounts();
-        if(correct && curIndex < curList.length - 1){ curIndex++; }
+        if(correct){ if(randomMode){ var mi = randomOrder.indexOf(curIndex); if(mi>=0 && mi<randomOrder.length-1){ curIndex = randomOrder[mi+1]; } } else if(curIndex < curList.length - 1){ curIndex++; } }
         render();
       }
       return;
@@ -2069,7 +2092,7 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
           var singleCorrect = (letter===q2.answer);
           answered[k2] = {correct: singleCorrect, selected:[letter]};
           save(); updateCounts();
-          if(singleCorrect && curIndex < curList.length - 1){ curIndex++; }
+          if(singleCorrect){ if(randomMode){ var si = randomOrder.indexOf(curIndex); if(si>=0 && si<randomOrder.length-1){ curIndex = randomOrder[si+1]; } } else if(curIndex < curList.length - 1){ curIndex++; } }
           render();
         } else {
           // 多选：切换临时选择
@@ -2092,7 +2115,7 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
         var correct = (val===(qq.correct?'正确':'错误'));
         answered[kk] = {correct: correct, selected:[val]};
         save(); updateCounts();
-        if(correct && curIndex < curList.length - 1){ curIndex++; }
+        if(correct){ if(randomMode){ var ji = randomOrder.indexOf(curIndex); if(ji>=0 && ji<randomOrder.length-1){ curIndex = randomOrder[ji+1]; } } else if(curIndex < curList.length - 1){ curIndex++; } }
         render();
       }
       return;
@@ -2122,8 +2145,9 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
       mode = (v==='judge') ? 'judge' : 'choice';
       document.getElementById('modeChoice').classList.toggle('on', mode==='choice');
       document.getElementById('modeJudge').classList.toggle('on', mode==='judge');
-      curCat='all'; curIndex=0;
+      curCat='all'; curIndex=0; randomMode=false; randomOrder=[];
       document.getElementById('qListPanel').classList.remove('show');
+      var sbView = document.getElementById('qShuffle'); if(sbView){ sbView.classList.remove('rand-on'); sbView.textContent='🔀 随机抽题'; }
       renderChips(); buildList(); render(); updateCounts();
     }
     document.querySelectorAll('.tabbar .tab').forEach(function(b){
