@@ -1,5 +1,5 @@
 // 缓存版本：改内容后 +1 触发更新
-const CACHE = 'zhengzhi-yiyezhi-v0.6';
+const CACHE = 'zhengzhi-yiyezhi-v0.7';
 const ASSETS = [
   './',
   './27考研政治一页纸-记忆手册.html',
