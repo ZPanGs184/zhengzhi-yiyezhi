@@ -94,6 +94,14 @@ section{margin-bottom:26px;}
 .sec-tag.sb{background:var(--green);}
 .sec-tag.qt{background:#7a6fa0;}
 .sec-tag.sz{background:#b8860b;}
+.sec-tag.mubeici{background:#5b3a8a;}
+/* 墓碑词速查：词条行 */
+.mb-term{display:inline-block; background:var(--card2); border:1px solid var(--line);
+  border-radius:6px; padding:2px 9px; margin:2px 3px 2px 0; font-size:13px; color:var(--ink);}
+.mb-term.bad{color:var(--red); border-color:var(--red); font-weight:700;}
+.mb-term.good{color:var(--green); border-color:var(--green); font-weight:700;}
+.mb-rule{background:var(--blue-bg); border-left:4px solid var(--blue); border-radius:6px;
+  padding:7px 12px; margin:8px 0; font-size:14px; line-height:1.7;}
 .sec-head h2{font-size:18px; margin:0;}
 .sec-head .hint{font-size:12px; color:var(--sub);}
 
@@ -250,6 +258,7 @@ li{margin:3px 0;}
     <button class="chip" data-f="sb">三大辨析</button>
     <button class="chip" data-f="qt">其他</button>
     <button class="chip" data-f="sz">时政</button>
+    <button class="chip" data-f="mb">墓碑词</button>
   </div>
   <button class="mtoggle" id="maskToggle" title="一键显示/隐藏所有遮挡答案，不影响当前分类">👁 遮挡：开</button>
   <button class="themebtn" id="themeBtn" title="切换配色（原色 / 护眼纸 / 夜间）">🌞 原色</button>
@@ -271,6 +280,7 @@ li{margin:3px 0;}
     <a href="#sb">三大辨析</a>
     <a href="#qt">其他</a>
     <a href="#sz">📌 时政</a>
+    <a href="#mb">⚖️ 墓碑词大观</a>
   </div>
 </div>
 <!-- ============ 会议大观 ============ -->
@@ -1635,6 +1645,278 @@ li{margin:3px 0;}
     </div>
   </div>
 </section>
+<!-- ============ 墓碑词大观 ============ -->
+<section class="cat" data-cat="mb" id="mb">
+  <div class="sec-head">
+    <span class="sec-tag mubeici">墓碑词</span>
+    <h2>⚖️ 墓碑词大观（判断题 · 选择题干扰项速查）</h2>
+    <span class="hint">看到这些词先警惕；<span class="mask" onclick="this.classList.add('show')">灰条点一下</span>看对错</span>
+  </div>
+  <div class="mn mn-r"><span class="lbl">总诀</span>墓碑词≠一定错，是高风险词优先警惕：夸大的「根本、决定、主导、全面、完整、解决了」要核对程度；绝对化的「必须、一切、唯一、一元、总是」要防一刀切；「已经、实现了」要防把正在进行说成完成；「直接」要防简化因果和张冠李戴；「总和、线性、直观」是形而上学；「意识决定、人人创造历史」是唯心史观。</div>
+
+  <div class="k">
+   <div class="k-head" onclick="this.parentNode.classList.toggle('open')"><span class="k-no">墓碑词 01</span><span class="k-title">这是个好词啊（大概率对）</span><span class="k-arrow">▶</span></div>
+   <div class="k-body">
+    <div class="mb-rule">📌 可能/有时/正在/重要/有助于/影响/进一步/逐步/不断——这些词词性好，一般不挖坑；但注意「重要、有利于」后面若混入「根本、主导、同步」照样错。</div>
+    <div style="margin:6px 0 2px;"><span class="sub-t">⚠️ 危险词：</span><span class="mb-term bad">（无明确危险词，重点防不合题意）</span></div>
+    <div style="margin:6px 0 2px;"><span class="sub-t">✅ 安全词：</span><span class="mb-term good">可能</span><span class="mb-term good">有时</span><span class="mb-term good">正在</span><span class="mb-term good">不断</span><span class="mb-term good">逐步</span><span class="mb-term good">进一步</span><span class="mb-term good">重要</span><span class="mb-term good">有助于</span><span class="mb-term good">有利于</span></div>
+    <ul><li>民营经济已成为建设现代化经济体系的重要主体 —— <span class="mask">对</span></li>
+<li>人类对宇宙的认识正在不断深化 —— <span class="mask">对</span></li>
+<li>数字经济正在成为新一轮国际竞争的重点领域 —— <span class="mask">对</span></li>
+<li>民营经济已成为控制国民经济命脉的主导力量 —— <span class="mask">错</span></li></ul>
+   </div>
+  </div>
+  <div class="k">
+   <div class="k-head" onclick="this.parentNode.classList.toggle('open')"><span class="k-no">墓碑词 02</span><span class="k-title">绝对化词·必须</span><span class="k-arrow">▶</span></div>
+   <div class="k-body">
+    <div class="mb-rule">📌 必须＝绝对化、唯一路径、单一方式，大多错；但教材原话、客观规律、法定要求是对的。</div>
+    <div style="margin:6px 0 2px;"><span class="sub-t">⚠️ 危险词：</span><span class="mb-term bad">必须（表唯一路径）</span></div>
+    <div style="margin:6px 0 2px;"><span class="sub-t">✅ 安全词：</span><span class="mb-term good">必须（表客观规律/法定）</span></div>
+    <ul><li>改造客观世界的前提是人们必须先改造主观世界 —— <span class="mask">错</span></li>
+<li>生产关系必须适合生产力状况 —— <span class="mask">对</span></li>
+<li>法律义务必须依法设定 —— <span class="mask">对</span></li></ul>
+   </div>
+  </div>
+  <div class="k">
+   <div class="k-head" onclick="this.parentNode.classList.toggle('open')"><span class="k-no">墓碑词 03</span><span class="k-title">绝对化词·一定 / 绝对</span><span class="k-arrow">▶</span></div>
+   <div class="k-body">
+    <div class="mb-rule">📌 一定、绝对＝夸大因果、否认相对性，警惕。</div>
+    <div style="margin:6px 0 2px;"><span class="sub-t">⚠️ 危险词：</span><span class="mb-term bad">一定</span><span class="mb-term bad">绝对</span></div>
+    
+    <ul><li>国家治理体系越完备国家治理能力就一定越强 —— <span class="mask">错</span></li>
+<li>国际金融危机是经济全球化发展的必然产物 —— <span class="mask">错</span></li>
+<li>任何社会形态的存在都有绝对稳定性 —— <span class="mask">错</span></li>
+<li>真理和谬误是绝对对立的 —— <span class="mask">错</span></li></ul>
+   </div>
+  </div>
+  <div class="k">
+   <div class="k-head" onclick="this.parentNode.classList.toggle('open')"><span class="k-no">墓碑词 04</span><span class="k-title">绝对化词·所有 / 一切</span><span class="k-arrow">▶</span></div>
+   <div class="k-body">
+    <div class="mb-rule">📌 所有、一切＝全称判断，多错；但教材原话（如「一切社会意识根源于社会存在」）是对的。</div>
+    <div style="margin:6px 0 2px;"><span class="sub-t">⚠️ 危险词：</span><span class="mb-term bad">所有</span><span class="mb-term bad">一切</span></div>
+    <div style="margin:6px 0 2px;"><span class="sub-t">✅ 安全词：</span><span class="mb-term good">一切事物都是作为过程存在</span><span class="mb-term good">一切反动派都是纸老虎</span><span class="mb-term good">所有社会意识根源于社会存在</span></div>
+    <ul><li>整体的所有属性存在于部分之中 —— <span class="mask">错</span></li>
+<li>所有政党都是在不断自我革命中淬炼而成的 —— <span class="mask">错</span></li>
+<li>一切观念都是现实的模仿 —— <span class="mask">错</span></li>
+<li>人类可以预测一切自然现象 —— <span class="mask">错</span></li></ul>
+   </div>
+  </div>
+  <div class="k">
+   <div class="k-head" onclick="this.parentNode.classList.toggle('open')"><span class="k-no">墓碑词 05</span><span class="k-title">绝对化词·总是始终 / 任何 / 任意</span><span class="k-arrow">▶</span></div>
+   <div class="k-body">
+    <div class="mb-rule">📌 总是、始终＝一刀切，警惕；任何、任意＝全称，警惕，但教材原话可对。</div>
+    <div style="margin:6px 0 2px;"><span class="sub-t">⚠️ 危险词：</span><span class="mb-term bad">总是</span><span class="mb-term bad">始终</span><span class="mb-term bad">任意</span></div>
+    <div style="margin:6px 0 2px;"><span class="sub-t">✅ 安全词：</span><span class="mb-term good">任何成功的实践都是真理尺度和价值尺度的统一</span></div>
+    <ul><li>认识总是滞后于实践 —— <span class="mask">错</span></li>
+<li>任何国家进入社会主义都会经历社会主义初级阶段 —— <span class="mask">错</span></li>
+<li>科学研究能够任意改变物质的性质和结构 —— <span class="mask">错</span></li>
+<li>人们总是在既定条件下创造历史 —— <span class="mask">对</span></li></ul>
+   </div>
+  </div>
+  <div class="k">
+   <div class="k-head" onclick="this.parentNode.classList.toggle('open')"><span class="k-no">墓碑词 06</span><span class="k-title">简单化词·窄化（只 / 只能 / 只是 / 单纯 / 纯粹 / 唯一 / 一元）</span><span class="k-arrow">▶</span></div>
+   <div class="k-body">
+    <div class="mb-rule">📌 只、只能、唯一、一元＝把复杂事物压缩成一种、一刀切，大概率错；「实践是检验真理的唯一标准」是特例。</div>
+    <div style="margin:6px 0 2px;"><span class="sub-t">⚠️ 危险词：</span><span class="mb-term bad">只</span><span class="mb-term bad">只能</span><span class="mb-term bad">只是</span><span class="mb-term bad">单纯</span><span class="mb-term bad">纯粹</span><span class="mb-term bad">唯一</span><span class="mb-term bad">一元</span></div>
+    <div style="margin:6px 0 2px;"><span class="sub-t">✅ 安全词：</span><span class="mb-term good">实践是检验真理的唯一标准</span><span class="mb-term good">真理的客观性决定了真理的一元性</span></div>
+    <ul><li>人们的现实社会关系是一种单纯的经济和商业关系 —— <span class="mask">错</span></li>
+<li>公正司法是社会公正的唯一标准 —— <span class="mask">错</span></li>
+<li>权利行使的方式具有唯一性 —— <span class="mask">错</span></li>
+<li>坚持系统观念要注重事物的一元性 —— <span class="mask">错</span></li></ul>
+   </div>
+  </div>
+  <div class="k">
+   <div class="k-head" onclick="this.parentNode.classList.toggle('open')"><span class="k-no">墓碑词 07</span><span class="k-title">简单化词·一种 / 一套 / 一条 / 无差别</span><span class="k-arrow">▶</span></div>
+   <div class="k-body">
+    <div class="mb-rule">📌 一种模式、一条道路、统一模板＝教条主义，错；「无差别」＝抹杀差异，错。</div>
+    <div style="margin:6px 0 2px;"><span class="sub-t">⚠️ 危险词：</span><span class="mb-term bad">一种模式</span><span class="mb-term bad">一条道路</span><span class="mb-term bad">一套标准</span><span class="mb-term bad">无差别</span></div>
+    
+    <ul><li>探索社会主义发展道路必须坚持「一种模式」和「一条道路」 —— <span class="mask">错</span></li>
+<li>马克思主义是四海皆准的现成方案 —— <span class="mask">错</span></li>
+<li>对未来社会可以预见的是每个人获得无差别的全面的发展 —— <span class="mask">错</span></li></ul>
+   </div>
+  </div>
+  <div class="k">
+   <div class="k-head" onclick="this.parentNode.classList.toggle('open')"><span class="k-no">墓碑词 08</span><span class="k-title">简单化词·叠加词（总和 / 之和）</span><span class="k-arrow">▶</span></div>
+   <div class="k-body">
+    <div class="mb-rule">📌 总和＝简单相加、机械拼凑，警惕；但「人的本质是一切社会关系的总和」是马克思原话，对。</div>
+    <div style="margin:6px 0 2px;"><span class="sub-t">⚠️ 危险词：</span><span class="mb-term bad">总和</span><span class="mb-term bad">之和</span><span class="mb-term bad">联合为一个统一体</span></div>
+    <div style="margin:6px 0 2px;"><span class="sub-t">✅ 安全词：</span><span class="mb-term good">人的本质是一切社会关系的总和</span></div>
+    <ul><li>整体和部分的关系是整体是部分之和 —— <span class="mask">错</span></li>
+<li>集体利益是个人所有利益的总和 —— <span class="mask">错</span></li>
+<li>思维的本质在于把意识的因素联合为一个统一体 —— <span class="mask">错</span></li></ul>
+   </div>
+  </div>
+  <div class="k">
+   <div class="k-head" onclick="this.parentNode.classList.toggle('open')"><span class="k-no">墓碑词 09</span><span class="k-title">形而上学词（线性 / 机械 / 直观 / 一成不变）</span><span class="k-arrow">▶</span></div>
+   <div class="k-body">
+    <div class="mb-rule">📌 线性、机械、直观、一成不变＝孤立片面看问题，绝大多数错。</div>
+    <div style="margin:6px 0 2px;"><span class="sub-t">⚠️ 危险词：</span><span class="mb-term bad">线性</span><span class="mb-term bad">机械</span><span class="mb-term bad">直观</span><span class="mb-term bad">一成不变</span></div>
+    
+    <ul><li>事物的发展总是呈现出线性上升的态势 —— <span class="mask">错</span></li>
+<li>认识是对客观世界的直观反映 —— <span class="mask">错</span></li>
+<li>物质世界是外在于人类的、直观的、机械的、自在的对象 —— <span class="mask">错</span></li>
+<li>法律义务是一成不变的 —— <span class="mask">错</span></li></ul>
+   </div>
+  </div>
+  <div class="k">
+   <div class="k-head" onclick="this.parentNode.classList.toggle('open')"><span class="k-no">墓碑词 10</span><span class="k-title">时态词·已经 / 实现了 / 完成了</span><span class="k-arrow">▶</span></div>
+   <div class="k-body">
+    <div class="mb-rule">📌 把「正在进行」说成「已经完成」，多错；共同富裕不是同时、同步。</div>
+    <div style="margin:6px 0 2px;"><span class="sub-t">⚠️ 危险词：</span><span class="mb-term bad">已经</span><span class="mb-term bad">实现了</span><span class="mb-term bad">完成了</span><span class="mb-term bad">已转向</span></div>
+    
+    <ul><li>人类已经完全掌握了历史发展的内在规律 —— <span class="mask">错</span></li>
+<li>我国经济已经实现了由高速增长向高质量发展转变 —— <span class="mask">错</span></li>
+<li>自然界已经成为人类社会的一部分 —— <span class="mask">错</span></li>
+<li>同步实现共同富裕，推动我国发展迈上新台阶 —— <span class="mask">错</span></li></ul>
+   </div>
+  </div>
+  <div class="k">
+   <div class="k-head" onclick="this.parentNode.classList.toggle('open')"><span class="k-no">墓碑词 11</span><span class="k-title">时态词·一开始就 / 早期</span><span class="k-arrow">▶</span></div>
+   <div class="k-body">
+    <div class="mb-rule">📌 早期＝有初步结合意识，无「马克思主义中国化」明确提法（六届六中全会才提出）。</div>
+    <div style="margin:6px 0 2px;"><span class="sub-t">⚠️ 危险词：</span><span class="mb-term bad">从一开始就（用于马克思主义中国化）</span></div>
+    <div style="margin:6px 0 2px;"><span class="sub-t">✅ 安全词：</span><span class="mb-term good">改革开放从一开始就具有明确的社会主义方向</span></div>
+    <ul><li>中国早期的马克思主义者从一开始就坚持了马克思主义中国化 —— <span class="mask">错</span></li>
+<li>中国早期的马克思主义者已在实际上初步形成了马克思主义应与中国实际相结合的思想 —— <span class="mask">对</span></li></ul>
+   </div>
+  </div>
+  <div class="k">
+   <div class="k-head" onclick="this.parentNode.classList.toggle('open')"><span class="k-no">墓碑词 12</span><span class="k-title">夸张词·根本 / 决定 / 取决于</span><span class="k-arrow">▶</span></div>
+   <div class="k-body">
+    <div class="mb-rule">📌 根本＝最本质的那一个，夸大必错；自然地理、科技、人口只是重要因素，不是决定因素。</div>
+    <div style="margin:6px 0 2px;"><span class="sub-t">⚠️ 危险词：</span><span class="mb-term bad">根本（乱用）</span><span class="mb-term bad">决定（乱用）</span><span class="mb-term bad">取决于（乱用）</span></div>
+    <div style="margin:6px 0 2px;"><span class="sub-t">✅ 安全词：</span><span class="mb-term good">社会基本矛盾是社会发展的根本动力</span><span class="mb-term good">经济危机的发生根本上在于资本主义的基本矛盾</span><span class="mb-term good">运动是物质的根本属性</span></div>
+    <ul><li>科技革命已成为推动社会历史进步的根本动力 —— <span class="mask">错</span></li>
+<li>文化是人类社会发展的决定力量 —— <span class="mask">错</span></li>
+<li>自然地理环境已成为人类社会发展的根本决定力量 —— <span class="mask">错</span></li>
+<li>人的才能取决于人的主观努力的程度 —— <span class="mask">错</span></li>
+<li>人的价值的大小取决于对社会的贡献 —— <span class="mask">对</span></li></ul>
+   </div>
+  </div>
+  <div class="k">
+   <div class="k-head" onclick="this.parentNode.classList.toggle('open')"><span class="k-no">墓碑词 13</span><span class="k-title">夸张词·取代代替 / 主导主体主要主线</span><span class="k-arrow">▶</span></div>
+   <div class="k-body">
+    <div class="mb-rule">📌 再厉害也不能彻底取代原有；主导/主体/主要/主线要核对「主体」对不对，别喧宾夺主。</div>
+    <div style="margin:6px 0 2px;"><span class="sub-t">⚠️ 危险词：</span><span class="mb-term bad">取代</span><span class="mb-term bad">代替</span><span class="mb-term bad">主导（乱用）</span><span class="mb-term bad">主体（乱用）</span><span class="mb-term bad">主线（乱用）</span></div>
+    <div style="margin:6px 0 2px;"><span class="sub-t">✅ 安全词：</span><span class="mb-term good">国有经济在国民经济中起主导作用</span></div>
+    <ul><li>人工智能能够取代人类对物质世界的认识 —— <span class="mask">错</span></li>
+<li>数字经济已取代实体经济 —— <span class="mask">错</span></li>
+<li>民营经济已成为控制国民经济命脉的主导力量 —— <span class="mask">错</span></li>
+<li>非公有制经济在国民经济中的主导作用不断强化 —— <span class="mask">错</span></li>
+<li>大国主导是维护国际秩序的根本保障 —— <span class="mask">错</span></li></ul>
+   </div>
+  </div>
+  <div class="k">
+   <div class="k-head" onclick="this.parentNode.classList.toggle('open')"><span class="k-no">墓碑词 14</span><span class="k-title">夸张词·解决了破解了 / 全面 / 完整</span><span class="k-arrow">▶</span></div>
+   <div class="k-body">
+    <div class="mb-rule">📌 解决了、破解了＝夸大会议/事件作用；全面、完整＝夸大程度。</div>
+    <div style="margin:6px 0 2px;"><span class="sub-t">⚠️ 危险词：</span><span class="mb-term bad">解决了</span><span class="mb-term bad">破解了</span><span class="mb-term bad">全面（乱用）</span><span class="mb-term bad">完整（乱用）</span></div>
+    
+    <ul><li>会议破解了南北对话的僵局 —— <span class="mask">错</span></li>
+<li>毛泽东全面清除了马克思主义中国化认识上的各种障碍 —— <span class="mask">错</span></li>
+<li>历史事件往往可以完整重复和再现 —— <span class="mask">错</span></li>
+<li>中华优秀传统文化的思想观念完整体现了马克思主义的立场观点方法 —— <span class="mask">错</span></li></ul>
+   </div>
+  </div>
+  <div class="k">
+   <div class="k-head" onclick="this.parentNode.classList.toggle('open')"><span class="k-no">墓碑词 15</span><span class="k-title">夸张词·隐性（引擎 / 支柱）</span><span class="k-arrow">▶</span></div>
+   <div class="k-body">
+    <div class="mb-rule">📌 A 是 B 的引擎/支柱＝A 对 B 极其重要、离了不行，要衡量地位是否匹配；足够重要才成立。</div>
+    <div style="margin:6px 0 2px;"><span class="sub-t">⚠️ 危险词：</span><span class="mb-term bad">引擎（乱用）</span><span class="mb-term bad">支柱（乱用）</span></div>
+    <div style="margin:6px 0 2px;"><span class="sub-t">✅ 安全词：</span><span class="mb-term good">数字经济是稳增长促转型的重要引擎</span></div>
+    <ul><li>文化产业已经成为国家经济的支柱性产业 —— <span class="mask">错</span></li>
+<li>中国国际进口博览会已成为世界经济增长的引擎 —— <span class="mask">错</span></li>
+<li>数字经济已成为我国经济高质量发展的新引擎 —— <span class="mask">对</span></li></ul>
+   </div>
+  </div>
+  <div class="k">
+   <div class="k-head" onclick="this.parentNode.classList.toggle('open')"><span class="k-no">墓碑词 16</span><span class="k-title">否定词（不再 / 不包含 / 不可能 / 没有）</span><span class="k-arrow">▶</span></div>
+   <div class="k-body">
+    <div class="mb-rule">📌 把「有」说成「不再有/没有」，把「可能」说成「不可能」——反驳型人格，要结合知识判断，不能见否定就排除。</div>
+    <div style="margin:6px 0 2px;"><span class="sub-t">⚠️ 危险词：</span><span class="mb-term bad">不再</span><span class="mb-term bad">没有</span><span class="mb-term bad">不可能</span><span class="mb-term bad">不包含</span></div>
+    
+    <ul><li>国家实行间接调控，行政手段不再成为调节手段 —— <span class="mask">错</span></li>
+<li>人的价值不包含个人的价值选择和目标设计等主观方面 —— <span class="mask">错</span></li>
+<li>观念的东西和物质的东西没有本质上的区别 —— <span class="mask">错</span></li>
+<li>经济文化落后的国家不可能跨越一种或多种社会形态 —— <span class="mask">错</span></li></ul>
+   </div>
+  </div>
+  <div class="k">
+   <div class="k-head" onclick="this.parentNode.classList.toggle('open')"><span class="k-no">墓碑词 17</span><span class="k-title">比较词（比 / 高于）</span><span class="k-arrow">▶</span></div>
+   <div class="k-body">
+    <div class="mb-rule">📌 盲目拉踩一般不对，考研政治不会明着比出好坏，除非真有明显优劣。</div>
+    <div style="margin:6px 0 2px;"><span class="sub-t">⚠️ 危险词：</span><span class="mb-term bad">比…更</span><span class="mb-term bad">高于</span><span class="mb-term bad">更优越</span><span class="mb-term bad">更重要</span></div>
+    <div style="margin:6px 0 2px;"><span class="sub-t">✅ 安全词：</span><span class="mb-term good">中国式现代化是对西方式现代化理论和实践的重大超越</span></div>
+    <ul><li>感性认识高于理性认识 —— <span class="mask">错</span></li>
+<li>直接经验比间接经验更重要 —— <span class="mask">错</span></li>
+<li>各种文明都具有独自的比其他文明更优越、更强大的文化基因 —— <span class="mask">错</span></li>
+<li>电脑具有比人脑更高级的运动形式 —— <span class="mask">错</span></li></ul>
+   </div>
+  </div>
+  <div class="k">
+   <div class="k-head" onclick="this.parentNode.classList.toggle('open')"><span class="k-no">墓碑词 18</span><span class="k-title">直接·马原 / 简化因果 / 张冠李戴</span><span class="k-arrow">▶</span></div>
+   <div class="k-body">
+    <div class="mb-rule">📌 直接＝必须离结果最近、直接触发；间接因素＋「直接导致」＝简化因果，错；主体和行为对应错＝张冠李戴。</div>
+    <div style="margin:6px 0 2px;"><span class="sub-t">⚠️ 危险词：</span><span class="mb-term bad">直接（表因果，乱用）</span></div>
+    <div style="margin:6px 0 2px;"><span class="sub-t">✅ 安全词：</span><span class="mb-term good">评价过程与评价主体有着直接的关系</span><span class="mb-term good">人类认识水平的提高与实践条件的进步有着直接的关系</span></div>
+    <ul><li>科学研究可以直接得出真理性认识 —— <span class="mask">错</span></li>
+<li>文化作为一种精神力量能直接转化为物质成果 —— <span class="mask">错</span></li>
+<li>经济危机通常由国家间的贸易失衡直接引发 —— <span class="mask">错</span></li>
+<li>孙中山直接发起并在前线领导了护国运动 —— <span class="mask">错</span></li></ul>
+   </div>
+  </div>
+  <div class="k">
+   <div class="k-head" onclick="this.parentNode.classList.toggle('open')"><span class="k-no">墓碑词 19</span><span class="k-title">直接·民主 / 政府宏观调控 / 收入分配</span><span class="k-arrow">▶</span></div>
+   <div class="k-body">
+    <div class="mb-rule">📌 人民在基层可直接行使权利，国家事务不能直接参与；政府是间接调控、不直接干预；改善民生最直接＝收入分配。</div>
+    <div style="margin:6px 0 2px;"><span class="sub-t">⚠️ 危险词：</span><span class="mb-term bad">直接（参与国家事务）</span><span class="mb-term bad">直接干预（政府）</span></div>
+    <div style="margin:6px 0 2px;"><span class="sub-t">✅ 安全词：</span><span class="mb-term good">基层群众自治制度有利于人民在基层广泛、直接、有效行使民主权利</span></div>
+    <ul><li>发展基层民主为基层群众直接参与国家事务的管理提供了更多机会 —— <span class="mask">错</span></li>
+<li>有为政府能够直接干预各领域经济活动 —— <span class="mask">错</span></li>
+<li>打造共建共治共享的社会治理格局是改善民生最重要最直接的方式 —— <span class="mask">错</span></li></ul>
+   </div>
+  </div>
+  <div class="k">
+   <div class="k-head" onclick="this.parentNode.classList.toggle('open')"><span class="k-no">墓碑词 20</span><span class="k-title">唯人独有 / 唯心 / 唯物史观</span><span class="k-arrow">▶</span></div>
+   <div class="k-body">
+    <div class="mb-rule">📌 只有人有主观能动性、实践、自觉活动、社会属性；「意识决定 XX」＝唯心，全错；人人创造历史＝错，是人民群众创造历史。</div>
+    <div style="margin:6px 0 2px;"><span class="sub-t">⚠️ 危险词：</span><span class="mb-term bad">意识决定</span><span class="mb-term bad">主观愿望决定</span><span class="mb-term bad">心理决定</span><span class="mb-term bad">人人创造历史</span></div>
+    <div style="margin:6px 0 2px;"><span class="sub-t">✅ 安全词：</span><span class="mb-term good">人民群众创造历史</span><span class="mb-term good">只有人可以实践</span></div>
+    <ul><li>电脑和机器人也能进行某些实践活动 —— <span class="mask">错</span></li>
+<li>我思故我在 —— <span class="mask">错</span></li>
+<li>社会意识对社会存在具有决定作用 —— <span class="mask">错</span></li>
+<li>人人创造历史 —— <span class="mask">错</span></li></ul>
+   </div>
+  </div>
+  <div class="k">
+   <div class="k-head" onclick="this.parentNode.classList.toggle('open')"><span class="k-no">墓碑词 21</span><span class="k-title">创造改变 / 看似对却不对 / 自由</span><span class="k-arrow">▶</span></div>
+   <div class="k-body">
+    <div class="mb-rule">📌 规律不能创造、改变、改造、消灭；真理不能推翻只能发展；联系不能凭空创造。</div>
+    <div style="margin:6px 0 2px;"><span class="sub-t">⚠️ 危险词：</span><span class="mb-term bad">创造规律</span><span class="mb-term bad">改变规律</span><span class="mb-term bad">创造联系</span><span class="mb-term bad">推翻真理</span><span class="mb-term bad">绝对自由</span></div>
+    <div style="margin:6px 0 2px;"><span class="sub-t">✅ 安全词：</span><span class="mb-term good">人可以根据事物的固有联系建立新的具体联系</span></div>
+    <ul><li>规律在一定条件下可以改变 —— <span class="mask">错</span></li>
+<li>发挥主观能动性去创造联系 —— <span class="mask">错</span></li>
+<li>在实践中不断推翻以往的真理并建立新的真理 —— <span class="mask">错</span></li>
+<li>小资产阶级是资产阶级的一部分 —— <span class="mask">错</span></li>
+<li>人对一定问题的判断越是自由，必然性就越大 —— <span class="mask">对（恩格斯）</span></li></ul>
+   </div>
+  </div>
+  <div class="k">
+   <div class="k-head" onclick="this.parentNode.classList.toggle('open')"><span class="k-no">墓碑词 22</span><span class="k-title">教条主义 / 资本主义 / 生涩迷惑 / 时政干扰</span><span class="k-arrow">▶</span></div>
+   <div class="k-body">
+    <div class="mb-rule">📌 普适性＝无条件直接套用＝教条主义，错；资本主义太坏（劳动者被压榨）；生涩词警惕；中国结伴不结盟、亲诚惠容是周边外交。</div>
+    <div style="margin:6px 0 2px;"><span class="sub-t">⚠️ 危险词：</span><span class="mb-term bad">普适性</span><span class="mb-term bad">直接套用</span><span class="mb-term bad">结盟/盟友</span><span class="mb-term bad">普世价值</span></div>
+    <div style="margin:6px 0 2px;"><span class="sub-t">✅ 安全词：</span><span class="mb-term good">全人类共同价值是中国提出的</span><span class="mb-term good">中国结伴不结盟、对话不对抗</span></div>
+    <ul><li>马克思主义的中国化就是使中国的每一实践都与马克思主义理论相符合 —— <span class="mask">错</span></li>
+<li>无产阶级政党是工人阶级全体成员的组织 —— <span class="mask">错</span></li>
+<li>信息是独立于物质和意识的第三种存在状态 —— <span class="mask">错</span></li>
+<li>中欧关系未来发展提出的主张是坚持亲诚惠容，深化睦邻友好合作 —— <span class="mask">错</span></li>
+<li>工会是工人阶级全体成员的组织 —— <span class="mask">对</span></li></ul>
+   </div>
+  </div>
+</section>
+
 <script>
 // ===== 配色主题切换（原色 / 护眼纸 / 夜间）=====
 (function(){
