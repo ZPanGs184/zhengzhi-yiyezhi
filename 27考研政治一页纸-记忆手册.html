@@ -88,13 +88,20 @@ section{margin-bottom:26px;}
 .sec-head{display:flex; align-items:center; gap:10px; margin:0 0 12px;}
 .sec-tag{font-size:12px; font-weight:700; color:#fff; border-radius:6px;
   padding:3px 10px; white-space:nowrap;}
-.sec-tag.meet{background:var(--red);}
-.sec-tag.may{background:var(--orange);}
-.sec-tag.sg{background:var(--blue);}
-.sec-tag.sb{background:var(--green);}
+.sec-tag.meet{background:#ff0000;}
+.sec-tag.may{background:#ff6000;}
+.sec-tag.sg{background:#2000ff;}
+.sec-tag.sb{background:#178344;}
 .sec-tag.qt{background:#7a6fa0;}
 .sec-tag.sz{background:#b8860b;}
 .sec-tag.mubeici{background:#5b3a8a;}
+/* 模块背景色块：对齐 PDF 浅色底 */
+section.cat[data-cat="may"]{background:#fff7ec; border-radius:12px; padding:14px; margin:6px 0;}
+section.cat[data-cat="sg"]{background:#fdf0ef; border-radius:12px; padding:14px; margin:6px 0;}
+section.cat[data-cat="sb"]{background:#f0f7f1; border-radius:12px; padding:14px; margin:6px 0;}
+section.cat[data-cat="meet"]{background:#fdeff0; border-radius:12px; padding:14px; margin:6px 0;}
+section.cat[data-cat="sz"]{background:#faf6ec; border-radius:12px; padding:14px; margin:6px 0;}
+section.cat[data-cat="mb"]{background:#f5f0fa; border-radius:12px; padding:14px; margin:6px 0;}
 /* 墓碑词速查：词条行 */
 .mb-term{display:inline-block; background:var(--card2); border:1px solid var(--line);
   border-radius:6px; padding:2px 9px; margin:2px 3px 2px 0; font-size:13px; color:var(--ink);}
@@ -112,7 +119,7 @@ section{margin-bottom:26px;}
   cursor:pointer; user-select:none; border-bottom:1px solid transparent;}
 .k.open .k-head{border-bottom-color:var(--line);}
 .k-no{font-weight:700; color:var(--sub); font-size:12px; white-space:nowrap;}
-.k-title{font-weight:700; font-size:15px; flex:1;}
+.k-title{font-weight:700; font-size:15px; flex:1; color:#2000ff;}
 .k-arrow{color:var(--sub); font-size:12px; transition:transform .2s;}
 .k.open .k-arrow{transform:rotate(90deg);}
 .k-body{display:none; padding:6px 14px 12px;}
@@ -121,22 +128,24 @@ section{margin-bottom:26px;}
 /* 内容样式 */
 ul,ol{margin:6px 0; padding-left:20px;}
 li{margin:3px 0;}
-.hl{color:var(--red); font-weight:700;}
-.hl-o{color:var(--red); font-weight:700;}
-.hl-b{color:var(--blue); font-weight:700;}
-.hl-g{color:var(--green); font-weight:700;}
+.hl{color:#ff0000; font-weight:700;}
+.hl-o{color:#ff6000; font-weight:700;}
+.hl-b{color:#2000ff; font-weight:700;}
+.hl-lb{color:#009fff; font-weight:600;}
+.hl-g{color:#178344; font-weight:700;}
+.hl-db{color:#2000ff; font-weight:700;}
 .sub-t{color:var(--sub); font-size:13px;}
 
 /* 口诀块 */
-.mn{background:var(--orange-bg); border-left:4px solid var(--orange);
+.mn{background:var(--orange-bg); border-left:4px solid #ff6000;
   border-radius:6px; padding:8px 12px; margin:8px 0; font-weight:700;
-  color:var(--orange); font-size:15px;}
-.mn .lbl{font-weight:800; color:var(--orange); margin-right:6px; font-size:13px;}
-.mn-r{background:var(--red-bg); border-left-color:var(--red); color:var(--red);}
-.mn-r .lbl{color:var(--red);}
+  color:#ff6000; font-size:15px;}
+.mn .lbl{font-weight:800; color:#ff6000; margin-right:6px; font-size:13px;}
+.mn-r{background:var(--red-bg); border-left-color:#ff0000; color:#ff0000;}
+.mn-r .lbl{color:#ff0000;}
 .mn .kpdf{display:block;opacity:.78;font-size:13px;font-weight:600;margin-top:3px;}
-/* 口诀取字：口诀里取自考点的关键词，与考点同色（红）对应 */
-.mn-key{color:var(--red); font-weight:800;}
+/* 口诀取字：口诀里取自考点的关键词，红色突出 */
+.mn-key{color:#ff0000; font-weight:800;}
 
 /* 辨析 */
 .bx{background:var(--green-bg); border-left:4px solid var(--green);
@@ -158,7 +167,7 @@ li{margin:3px 0;}
 .mtg{border-left:4px solid var(--red); background:var(--card); border-radius:10px;
   padding:10px 12px; margin:8px 0; box-shadow:0 1px 3px rgba(0,0,0,.04);}
 .mtg-head{display:flex; align-items:baseline; gap:8px; cursor:pointer; user-select:none;}
-.mtg-name{font-weight:800; font-size:15px; color:var(--red);}
+.mtg-name{font-weight:800; font-size:15px; color:#2000ff;}
 .mtg-year{color:var(--sub); font-size:13px; white-space:nowrap;}
 .mtg-tag{font-size:11px; color:#fff; border-radius:4px; padding:1px 7px;
   background:var(--blue);}
@@ -341,7 +350,7 @@ li{margin:3px 0;}
   <div class="mtg" data-year="1925"><div class="mtg-head" onclick="this.parentNode.classList.toggle('open')"><span class="mtg-name">中共四大</span><span class="mtg-year">1925</span></div>
     <div class="mtg-body">
       <ul>
-        <li>提出无产阶级在民主革命中的<span class="mask">领导权</span>问题</li>
+        <li>提出无产阶级在民主革命中的<span class="hl">领导权</span>问题</li>
         <li>提出<span class="mask">工农联盟</span>问题</li>
         <li>对<span class="mask">民主革命内容</span>作更完整规定</li>
       </ul>
@@ -375,7 +384,7 @@ li{margin:3px 0;}
       <ul>
         <li>确立<span class="mask">思想建党、政治建军</span>原则（中心思想：用无产阶级思想进行军队和党的建设）</li>
         <li>规定红军是执行<span class="mask">革命政治任务</span>的武装集团</li>
-        <li>创造性地解决农村环境中、农民为主要成分下<span class="mask">保持无产阶级先锋队性质</span>的问题</li>
+        <li>创造性地解决农村环境中、农民为主要成分下<span class="hl">保持无产阶级先锋队性质</span>的问题</li>
       </ul>
       <div class="mn"><span class="lbl">口诀</span>古田<span class="mn-key">军队</span>要增强<span class="kpdf">原口诀：古田先锋军队</span></div>
     </div>
@@ -427,7 +436,7 @@ li{margin:3px 0;}
         <li>从马克思主义认识论高度总结党的历史经验</li>
         <li>揭露批判<span class="mask">主观主义（尤其教条主义）</span></li>
         <li>论证<span class="mask">马列基本原理同中国具体实际相结合</span>原则</li>
-        <li>科学阐明<span class="mask">党的马克思主义思想路线</span></li>
+        <li>科学阐明<span class="hl">党的马克思主义思想路线</span></li>
       </ul>
       <div class="mn"><span class="lbl">口诀</span>两论<span class="mn-key">反主观</span><span class="mn-key">实际</span></div>
     </div>
@@ -437,7 +446,7 @@ li{margin:3px 0;}
     <div class="mtg-body">
       <ul>
         <li>毛泽东明确提出<span class="hl">"马克思主义的中国化"</span>命题</li>
-        <li>基本纠正<span class="mask">王明右倾</span>错误</li>
+        <li>基本纠正<span class="hl">王明右倾</span>错误</li>
       </ul>
       <div class="mn"><span class="lbl">口诀</span>六届六中<span class="mn-key">马中化</span></div>
     </div>
@@ -448,7 +457,7 @@ li{margin:3px 0;}
       <ul>
         <li>重点：<span class="mask">教条主义</span>（尊师重教）</li>
         <li>最主要任务：<span class="mask">反对主观主义以整顿学风</span></li>
-        <li>确立<span class="mask">实事求是</span>的思想路线</li>
+        <li>确立<span class="hl">实事求是</span>的思想路线</li>
         <li>对待犯错误同志方针：<span class="mask">惩前毖后、治病救人</span></li>
       </ul>
       <div class="mn"><span class="lbl">口诀</span>整风<span class="mn-key">反主观</span><span class="mn-key">求是</span></div>
@@ -460,7 +469,7 @@ li{margin:3px 0;}
       <ul>
         <li>通过<span class="mask">《关于若干历史问题的决议》</span>，全党认识一致、增强团结</li>
         <li>为<span class="mask">七大</span>召开作思想准备</li>
-        <li>标志<span class="mask">延安整风运动胜利结束</span></li>
+        <li>标志<span class="hl">延安整风运动胜利结束</span></li>
       </ul>
       <div class="mn"><span class="lbl">口诀</span>六届七中<span class="mn-key">整完风</span></div>
     </div>
@@ -471,7 +480,7 @@ li{margin:3px 0;}
       <ul>
         <li>毛泽东作<span class="mask">《论联合政府》</span>报告和《愚公移山》闭幕词</li>
         <li>把<span class="hl">毛泽东思想</span>确立为指导思想并写入党章</li>
-        <li>概括<span class="mask">三大作风</span>（三大优良作风）</li>
+        <li>概括<span class="hl">三大作风</span>（三大优良作风）</li>
         <li>标志党在<span class="mask">政治、思想、组织上走向成熟</span></li>
         <li>提出<span class="mask">实现中国工业化</span>的宏伟任务</li>
       </ul>
@@ -482,7 +491,7 @@ li{margin:3px 0;}
   <div class="mtg" data-year="1949"><div class="mtg-head" onclick="this.parentNode.classList.toggle('open')"><span class="mtg-name">七届二中全会</span><span class="mtg-year">1949</span><span class="mtg-tag key">关键</span></div>
     <div class="mtg-body">
       <ul>
-        <li>提出<span class="mask">两个务必</span>：谦虚谨慎不骄不躁、艰苦奋斗</li>
+        <li>提出<span class="hl">两个务必</span>：谦虚谨慎不骄不躁、艰苦奋斗</li>
         <li>指出工作重心<span class="hl">由农村转移到城市</span></li>
         <li>规定全国胜利后政治经济外交基本政策</li>
         <li>指出<span class="mask">农业国→工业国、新民主主义→社会主义</span>的发展方向</li>
@@ -494,8 +503,8 @@ li{margin:3px 0;}
   <div class="mtg" data-year="1949"><div class="mtg-head" onclick="this.parentNode.classList.toggle('open')"><span class="mtg-name">人民政协一届全体会议</span><span class="mtg-year">1949</span><span class="mtg-tag key">关键</span></div>
     <div class="mtg-body">
       <ul>
-        <li>标志<span class="mask">中国新型政党制度确立</span>（中国共产党领导的多党合作和政治协商制度）</li>
-        <li>通过<span class="mask">《共同纲领》</span>，起临时宪法作用</li>
+        <li>标志<span class="hl">中国新型政党制度确立</span>（中国共产党领导的多党合作和政治协商制度）</li>
+        <li>通过<span class="hl">《共同纲领》</span>，起临时宪法作用</li>
       </ul>
       <div class="mn"><span class="lbl">口诀</span>人民政协<span class="mn-key">政党</span>立</div>
     </div>
@@ -504,8 +513,8 @@ li{margin:3px 0;}
   <div class="mtg" data-year="1950"><div class="mtg-head" onclick="this.parentNode.classList.toggle('open')"><span class="mtg-name">七届三中全会</span><span class="mtg-year">1950</span></div>
     <div class="mtg-body">
       <ul>
-        <li>建国初期战略策略方针：<span class="mask">不要四面出击</span></li>
-        <li>中心任务：<span class="mask">争取国家财政经济状况基本好转</span></li>
+        <li>建国初期战略策略方针：<span class="hl">不要四面出击</span></li>
+        <li>中心任务：<span class="hl">争取国家财政经济状况基本好转</span></li>
       </ul>
       <div class="mn"><span class="lbl">口诀</span>七届三中<span class="mn-key">转经济</span><span class="kpdf">原口诀：不要四 那就三</span></div>
     </div>
@@ -514,8 +523,8 @@ li{margin:3px 0;}
   <div class="mtg" data-year="1956"><div class="mtg-head" onclick="this.parentNode.classList.toggle('open')"><span class="mtg-name">中共八大</span><span class="mtg-year">1956</span><span class="mtg-tag key">关键</span></div>
     <div class="mtg-body">
       <ul>
-        <li>分析改造完成后的<span class="mask">主要矛盾</span>和<span class="mask">主要任务</span></li>
-        <li>经济建设方针：<span class="mask">既反保守又反冒进，综合平衡中稳步前进</span></li>
+        <li>分析改造完成后的<span class="hl">主要矛盾</span>和<span class="hl">主要任务</span></li>
+        <li>经济建设方针：<span class="hl">既反保守又反冒进，综合平衡中稳步前进</span></li>
       </ul>
       <div class="mn"><span class="lbl">口诀</span>八大<span class="mn-key">矛盾</span>定<span class="mn-key">方针</span><span class="kpdf">原口诀：四平八稳</span></div>
     </div>
@@ -523,7 +532,7 @@ li{margin:3px 0;}
 
   <div class="mtg" data-year="1961"><div class="mtg-head" onclick="this.parentNode.classList.toggle('open')"><span class="mtg-name">八届九中全会</span><span class="mtg-year">1961</span></div>
     <div class="mtg-body">
-      <ul><li>对国民经济实行<span class="mask">"调整、巩固、充实、提高"</span>方针</li></ul>
+      <ul><li>对国民经济实行<span class="hl">"调整、巩固、充实、提高"</span>方针</li></ul>
       <div class="mn"><span class="lbl">口诀</span><span class="mn-key">八字</span>方针<span class="mn-key">调巩固</span></div>
     </div>
   </div>
@@ -539,7 +548,7 @@ li{margin:3px 0;}
     <div class="mtg-body">
       <ul>
         <li>继<span class="mask">五四运动和延安整风</span>之后又一场马克思主义思想解放运动</li>
-        <li>实质：<span class="mask">是不是坚持马列主义、毛泽东思想</span></li>
+        <li>实质：<span class="hl">是不是坚持马列主义、毛泽东思想</span></li>
         <li>为<span class="mask">重新确立实事求是思想路线、纠正左倾</span>作思想理论准备</li>
         <li>是<span class="mask">正本清源、拨乱反正和改革开放</span>的思想先导</li>
       </ul>
@@ -550,9 +559,9 @@ li{margin:3px 0;}
   <div class="mtg" data-year="1978"><div class="mtg-head" onclick="this.parentNode.classList.toggle('open')"><span class="mtg-name">十一届三中全会</span><span class="mtg-year">1978</span><span class="mtg-tag key">关键</span></div>
     <div class="mtg-body">
       <ul>
-        <li>彻底否定<span class="mask">"两个凡是"</span>，否定"以阶级斗争为纲"</li>
+        <li>彻底否定<span class="hl">"两个凡是"</span>，否定<span class="hl">"以阶级斗争为纲"</span></li>
         <li>把工作重点转移到<span class="mask">社会主义现代化建设</span>、实行<span class="mask">改革开放</span></li>
-        <li>重新确立<span class="mask">马克思主义思想、政治、组织路线</span>（三线三中）</li>
+        <li>重新确立<span class="hl">马克思主义思想、政治、组织路线</span>（三线三中）</li>
         <li>形成以<span class="mask">邓小平为核心</span>的中央领导集体</li>
         <li>实现党的历史上<span class="hl">具有深远意义的伟大转折</span>，揭开改革开放序幕</li>
       </ul>
@@ -565,7 +574,7 @@ li{margin:3px 0;}
       <ul>
         <li>通过<span class="hl">《关于建国以来党的若干历史问题的决议》</span></li>
         <li>标志党在指导思想上的<span class="mask">拨乱反正胜利完成</span></li>
-        <li>科学评价<span class="mask">毛泽东和毛泽东思想</span>历史地位</li>
+        <li>科学评价<span class="hl">毛泽东和毛泽东思想</span>历史地位</li>
         <li>指出主要矛盾：<span class="mask">人民日益增长的物质文化需要同落后的社会生产之间</span></li>
         <li>提出"<span class="mask">社会主义初级阶段</span>"（社初提）</li>
       </ul>
@@ -2081,7 +2090,7 @@ document.addEventListener('click', function(e){
 <div class="footer">
   依据《27考研政治一页纸·知识点手册＋解题方法手册》（澄潇宇）整理 · 口诀完整保留<br>
   使用提示：橙色块＝口诀；<span style="color:#b7ad9e;">灰条</span>点一下显示答案；点卡片/会议名展开收起；底部可刷题<br>
-  <span style="color:#b7ad9e;font-size:12px;">版本 v0.1.10</span>
+  <span style="color:#b7ad9e;font-size:12px;">版本 v0.1.11</span>
 </div>
 
 </div><!-- /.wrap -->
