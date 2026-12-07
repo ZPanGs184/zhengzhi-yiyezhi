@@ -64,6 +64,8 @@ a:hover{text-decoration:underline;}
 .searchbox-wrap{width:100%; display:flex; align-items:center; gap:8px; margin-top:2px;}
 .searchbox-wrap input{flex:1; border:1px solid var(--line); background:var(--card2); border-radius:8px; padding:8px 12px; font-size:14px; color:var(--ink); outline:none;}
 .searchbox-wrap input:focus{border-color:var(--red);}
+.search-clear{border:1px solid var(--line); background:var(--card2); color:var(--sub); border-radius:50%; width:28px; height:28px; font-size:15px; line-height:1; cursor:pointer; padding:0; flex:0 0 auto;}
+.search-clear:active{opacity:.7;}
 .search-count{font-size:12px; color:var(--sub); white-space:nowrap;}
 mark.shl{background:#ffe08a; color:#8a2a1f; font-weight:700; border-radius:2px; padding:0 1px;}
 .k.search-hit, .mtg.search-hit{border-color:var(--red); box-shadow:0 0 0 1px var(--red);}
@@ -255,7 +257,7 @@ li{margin:3px 0;}
 <body>
 <div class="topbar">
   <div>
-    <div class="title">27考研政治一页纸 · 记忆手册</div>
+    <div class="title">27考研政治一页纸 · 记忆手册 <span style="font-size:12px;color:var(--red);font-weight:700;">v0.1.14</span></div>
     <div class="sub">选择题考点｜口诀全保留｜重点可自测 · 原书主编 澄潇宇</div>
   </div>
   <div class="filter" id="filters">
@@ -272,6 +274,7 @@ li{margin:3px 0;}
   <button class="themebtn" id="themeBtn" title="切换配色（原色 / 护眼纸 / 夜间）">🌞 原色</button>
   <div class="searchbox-wrap">
     <input id="searchBox" type="text" placeholder="🔍 搜索知识点 / 口诀 / 考点关键词…" autocomplete="off">
+    <button class="search-clear" id="searchClear" type="button" title="清空搜索" style="display:none;">✕</button>
     <span class="search-count" id="searchCount"></span>
   </div>
 </div>
@@ -2133,8 +2136,7 @@ document.addEventListener('click', function(e){
 
 <div class="footer">
   依据《27考研政治一页纸·知识点手册＋解题方法手册》（澄潇宇）整理 · 口诀完整保留<br>
-  使用提示：橙色块＝口诀；<span style="color:#b7ad9e;">灰条</span>点一下显示答案；点卡片/会议名展开收起；底部可刷题<br>
-  <span style="color:#b7ad9e;font-size:12px;">版本 v0.1.12</span>
+  使用提示：橙色块＝口诀；<span style="color:#b7ad9e;">灰条</span>点一下显示答案；点卡片/会议名展开收起；底部可刷题
 </div>
 
 </div><!-- /.wrap -->
@@ -2661,9 +2663,22 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
     }
     if(toc) toc.style.display = 'none';
     count.textContent = '命中 ' + hits + ' 处';
+    // 叉号显隐：有输入时显示
+    var sc = document.getElementById('searchClear');
+    if(sc) sc.style.display = kw ? '' : 'none';
   }
 
   box.addEventListener('input', doSearch);
+
+  // 点叉号清空搜索
+  var clearBtn = document.getElementById('searchClear');
+  if(clearBtn){
+    clearBtn.addEventListener('click', function(){
+      box.value = '';
+      doSearch();
+      box.focus();
+    });
+  }
 
   // 切换到刷题视图时隐藏搜索框并清空，切回知识点时恢复
   var origSwitch = window.switchView;
