@@ -86,7 +86,10 @@ mark.shl{background:#ffe08a; color:#8a2a1f; font-weight:700; border-radius:2px; 
 .wrap{max-width:980px; margin:0 auto; padding:14px;}
 .toc{background:var(--card); border:1px solid var(--line); border-radius:12px;
   padding:12px 14px; margin-bottom:14px;}
-.toc h2{font-size:14px; margin:0 0 8px; color:var(--sub); font-weight:600;}
+.toc-head{display:flex; align-items:center; gap:8px; margin-bottom:8px;}
+.toc h2{font-size:14px; margin:0; color:var(--sub); font-weight:600; flex:1;}
+.toc-toggle{border:1px solid var(--line); background:var(--card2); color:var(--sub); border-radius:999px; padding:3px 12px; font-size:12px; cursor:pointer;}
+.toc-toggle:active{opacity:.7;}
 .toc .row{display:flex; flex-wrap:wrap; gap:6px;}
 .toc a{font-size:12px; background:var(--blue-bg); border-radius:6px;
   padding:2px 9px; color:var(--blue);}
@@ -257,7 +260,7 @@ li{margin:3px 0;}
 <body>
 <div class="topbar">
   <div>
-    <div class="title">27考研政治一页纸 · 记忆手册 <span style="font-size:12px;color:var(--red);font-weight:700;">v0.2.4</span></div>
+    <div class="title">27考研政治一页纸 · 记忆手册 <span style="font-size:12px;color:var(--red);font-weight:700;">v0.2.5</span></div>
     <div class="sub">选择题考点｜口诀全保留｜重点可自测 · 原书主编 澄潇宇</div>
   </div>
   <div class="filter" id="filters">
@@ -287,7 +290,11 @@ li{margin:3px 0;}
 
 <div class="wrap" id="viewKnow">
 <div class="toc">
-  <h2>目录速览</h2>
+  <div class="toc-head">
+    <h2>目录速览</h2>
+    <button class="toc-toggle" id="expandAllBtn" type="button">展开全部</button>
+    <button class="toc-toggle" id="collapseAllBtn" type="button">收起全部</button>
+  </div>
   <div class="row">
     <a href="#meet">🔴 会议大观（重点）</a>
     <a href="#may">马原</a>
@@ -2688,6 +2695,25 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
     if(box.value){ box.value = ''; doSearch(); }
     return origSwitch(v);
   };
+})();
+</script>
+<script>
+// ============ 展开 / 收起全部卡片 ============
+(function(){
+  var expandBtn = document.getElementById('expandAllBtn');
+  var collapseBtn = document.getElementById('collapseAllBtn');
+  if(!expandBtn || !collapseBtn) return;
+  function allCards(){
+    return document.querySelectorAll('#viewKnow .k, #viewKnow .mtg');
+  }
+  expandBtn.addEventListener('click', function(){
+    var cs = allCards();
+    for(var i=0;i<cs.length;i++) cs[i].classList.add('open');
+  });
+  collapseBtn.addEventListener('click', function(){
+    var cs = allCards();
+    for(var i=0;i<cs.length;i++) cs[i].classList.remove('open');
+  });
 })();
 </script>
 <script>
