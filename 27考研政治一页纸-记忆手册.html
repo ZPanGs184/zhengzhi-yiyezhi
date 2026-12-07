@@ -17,7 +17,7 @@
 :root{
   --bg:#f7f4ee; --card:#fffdfa; --line:#e7e0d4;
   --ink:#2b2926; --sub:#8a8378;
-  --red:#ff0000; --red-bg:#fdecea;
+  --red:#c0392b; --red-bg:#fdecea;
   --orange:#ff6000; --orange-bg:#fdf1e3;
   --blue:#1f6fa0; --blue-bg:#e8f2f8;
   --green:#2e8b57; --green-bg:#e9f5ee;
@@ -28,7 +28,7 @@
 html[data-theme="paper"]{
   --bg:#f2ecdf; --card:#fbf7ec; --line:#ddd2bb;
   --ink:#3a3428; --sub:#8b816c;
-  --red:#ff0000; --red-bg:#f6e6e0;
+  --red:#b04a38; --red-bg:#f6e6e0;
   --orange:#ff6000; --orange-bg:#f4e8d5;
   --blue:#2f6a8a; --blue-bg:#e3edf1;
   --green:#3f7d5a; --green-bg:#e4efe7;
@@ -39,7 +39,7 @@ html[data-theme="paper"]{
 html[data-theme="dark"]{
   --bg:#1e232b; --card:#262c36; --line:#3a414d;
   --ink:#d8dde4; --sub:#9299a3;
-  --red:#ff0000; --red-bg:#3a2a2a;
+  --red:#e0665a; --red-bg:#3a2a2a;
   --orange:#ff7a1a; --orange-bg:#3a3126;
   --blue:#6fa8c9; --blue-bg:#26333d;
   --green:#6fbf92; --green-bg:#263630;
@@ -88,7 +88,7 @@ section{margin-bottom:26px;}
 .sec-head{display:flex; align-items:center; gap:10px; margin:0 0 12px;}
 .sec-tag{font-size:12px; font-weight:700; color:#fff; border-radius:6px;
   padding:3px 10px; white-space:nowrap;}
-.sec-tag.meet{background:#ff0000;}
+.sec-tag.meet{background:var(--red);}
 .sec-tag.may{background:#ff6000;}
 .sec-tag.sg{background:#2000ff;}
 .sec-tag.sb{background:#178344;}
@@ -128,7 +128,7 @@ section.cat[data-cat="mb"]{background:#f5f0fa; border-radius:12px; padding:14px;
 /* 内容样式 */
 ul,ol{margin:6px 0; padding-left:20px;}
 li{margin:3px 0;}
-.hl{color:#ff0000; font-weight:700;}
+.hl{color:var(--red); font-weight:700;}
 .hl-o{color:#ff6000; font-weight:700;}
 .hl-b{color:#2000ff; font-weight:700;}
 .hl-lb{color:#009fff; font-weight:600;}
@@ -148,11 +148,11 @@ li{margin:3px 0;}
   border-radius:6px; padding:8px 12px; margin:8px 0; font-weight:700;
   color:#ff6000; font-size:15px;}
 .mn .lbl{font-weight:800; color:#ff6000; margin-right:6px; font-size:13px;}
-.mn-r{background:var(--red-bg); border-left-color:#ff0000; color:#ff0000;}
-.mn-r .lbl{color:#ff0000;}
+.mn-r{background:var(--red-bg); border-left-color:var(--red); color:var(--red);}
+.mn-r .lbl{color:var(--red);}
 .mn .kpdf{display:block;opacity:.78;font-size:13px;font-weight:600;margin-top:3px;}
 /* 口诀取字：口诀里取自考点的关键词，红色突出 */
-.mn-key{color:#ff0000; font-weight:800;}
+.mn-key{color:var(--red); font-weight:800;}
 
 /* 辨析 */
 .bx{background:var(--green-bg); border-left:4px solid var(--green);
@@ -2097,7 +2097,7 @@ document.addEventListener('click', function(e){
 <div class="footer">
   依据《27考研政治一页纸·知识点手册＋解题方法手册》（澄潇宇）整理 · 口诀完整保留<br>
   使用提示：橙色块＝口诀；<span style="color:#b7ad9e;">灰条</span>点一下显示答案；点卡片/会议名展开收起；底部可刷题<br>
-  <span style="color:#b7ad9e;font-size:12px;">版本 v0.1.12</span>
+  <span style="color:#b7ad9e;font-size:12px;">版本 v0.1.13</span>
 </div>
 
 </div><!-- /.wrap -->
