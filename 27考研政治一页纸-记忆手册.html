@@ -61,6 +61,12 @@ a:hover{text-decoration:underline;}
   display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
 .topbar .title{font-weight:700; font-size:16px;}
 .topbar .sub{font-size:12px; color:var(--sub);}
+.searchbox-wrap{width:100%; display:flex; align-items:center; gap:8px; margin-top:2px;}
+.searchbox-wrap input{flex:1; border:1px solid var(--line); background:var(--card2); border-radius:8px; padding:8px 12px; font-size:14px; color:var(--ink); outline:none;}
+.searchbox-wrap input:focus{border-color:var(--red);}
+.search-count{font-size:12px; color:var(--sub); white-space:nowrap;}
+mark.shl{background:#ffe08a; color:#8a2a1f; font-weight:700; border-radius:2px; padding:0 1px;}
+.k.search-hit, .mtg.search-hit{border-color:var(--red); box-shadow:0 0 0 1px var(--red);}
 .topbar .filter{display:flex; gap:6px; flex-wrap:wrap; margin-left:auto;}
 .chip{border:1px solid var(--line); background:var(--card2); border-radius:999px;
   padding:3px 12px; font-size:12px; cursor:pointer; color:var(--sub);}
@@ -264,6 +270,10 @@ li{margin:3px 0;}
   </div>
   <button class="mtoggle" id="maskToggle" title="一键显示/隐藏所有遮挡答案，不影响当前分类">👁 遮挡：开</button>
   <button class="themebtn" id="themeBtn" title="切换配色（原色 / 护眼纸 / 夜间）">🌞 原色</button>
+  <div class="searchbox-wrap">
+    <input id="searchBox" type="text" placeholder="🔍 搜索知识点 / 口诀 / 考点关键词…" autocomplete="off">
+    <span class="search-count" id="searchCount"></span>
+  </div>
 </div>
 
 <div class="tabbar">
@@ -2081,7 +2091,7 @@ document.addEventListener('click', function(e){
 <div class="footer">
   依据《27考研政治一页纸·知识点手册＋解题方法手册》（澄潇宇）整理 · 口诀完整保留<br>
   使用提示：橙色块＝口诀；<span style="color:#b7ad9e;">灰条</span>点一下显示答案；点卡片/会议名展开收起；底部可刷题<br>
-  <span style="color:#b7ad9e;font-size:12px;">版本 v0.1.9</span>
+  <span style="color:#b7ad9e;font-size:12px;">版本 v0.1.10</span>
 </div>
 
 </div><!-- /.wrap -->
@@ -2508,6 +2518,111 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
     window.scrollTo(0,0);
   };
   window.goQuiz = window.switchView;
+})();
+</script>
+<script>
+// ============ 关键词搜索：在知识点视图内实时过滤并高亮 ============
+(function(){
+  var box = document.getElementById('searchBox');
+  if(!box) return;
+  var count = document.getElementById('searchCount');
+  var know = document.getElementById('viewKnow');
+
+  function clearMarks(root){
+    var marks = root.querySelectorAll('mark.shl');
+    for(var i=0;i<marks.length;i++){
+      var m = marks[i], p = m.parentNode;
+      if(p){ p.replaceChild(document.createTextNode(m.textContent), m); p.normalize(); }
+    }
+  }
+
+  function walkText(el, out){
+    var child = el.firstChild;
+    while(child){
+      if(child.nodeType === 3){ out.push(child); }
+      else if(child.nodeType === 1){
+        var tag = child.nodeName;
+        if(tag !== 'MARK' && tag !== 'SCRIPT' && tag !== 'STYLE'){ walkText(child, out); }
+      }
+      child = child.nextSibling;
+    }
+  }
+
+  function markNode(node, kw, kwL){
+    var text = node.nodeValue;
+    if(!text) return 0;
+    var lower = text.toLowerCase();
+    var idx = lower.indexOf(kwL);
+    if(idx < 0) return 0;
+    var parent = node.parentNode;
+    if(!parent) return 0;
+    var frag = document.createDocumentFragment();
+    var pos = 0, n = 0;
+    while((idx = lower.indexOf(kwL, pos)) >= 0){
+      if(idx > pos) frag.appendChild(document.createTextNode(text.slice(pos, idx)));
+      var mk = document.createElement('mark');
+      mk.className = 'shl';
+      mk.textContent = text.slice(idx, idx + kw.length);
+      frag.appendChild(mk);
+      pos = idx + kw.length;
+      n++;
+    }
+    if(pos < text.length) frag.appendChild(document.createTextNode(text.slice(pos)));
+    parent.replaceChild(frag, node);
+    return n;
+  }
+
+  function doSearch(){
+    var kw = box.value.trim();
+    var cards = know.querySelectorAll('.k, .mtg');
+    var sections = know.querySelectorAll('section.cat');
+    var toc = know.querySelector('.toc');
+    clearMarks(know);
+    // 重置卡片折叠与高亮态
+    for(var i=0;i<cards.length;i++){ cards[i].classList.remove('open'); cards[i].classList.remove('search-hit'); }
+    if(!kw){
+      count.textContent = '';
+      for(var a=0;a<cards.length;a++) cards[a].style.display = '';
+      for(var b=0;b<sections.length;b++) sections[b].style.display = '';
+      if(toc) toc.style.display = '';
+      return;
+    }
+    var kwL = kw.toLowerCase(), hits = 0;
+    for(var k=0;k<cards.length;k++){
+      var card = cards[k];
+      var txt = (card.textContent || '').toLowerCase();
+      if(txt.indexOf(kwL) >= 0){
+        hits++;
+        card.style.display = '';
+        card.classList.add('search-hit');
+        card.classList.add('open');
+        var nodes = [];
+        walkText(card, nodes);
+        for(var t=0;t<nodes.length;t++) markNode(nodes[t], kw, kwL);
+      } else {
+        card.style.display = 'none';
+      }
+    }
+    for(var s2=0;s2<sections.length;s2++){
+      var sec = sections[s2], hasVisible = false;
+      var cs = sec.querySelectorAll('.k, .mtg');
+      for(var c2=0;c2<cs.length;c2++){ if(cs[c2].style.display !== 'none'){ hasVisible = true; break; } }
+      sec.style.display = hasVisible ? '' : 'none';
+    }
+    if(toc) toc.style.display = 'none';
+    count.textContent = '命中 ' + hits + ' 处';
+  }
+
+  box.addEventListener('input', doSearch);
+
+  // 切换到刷题视图时隐藏搜索框并清空，切回知识点时恢复
+  var origSwitch = window.switchView;
+  window.switchView = function(v){
+    var sw = document.querySelector('.searchbox-wrap');
+    if(sw) sw.style.display = (v === 'know') ? '' : 'none';
+    if(box.value){ box.value = ''; doSearch(); }
+    return origSwitch(v);
+  };
 })();
 </script>
 <script>
