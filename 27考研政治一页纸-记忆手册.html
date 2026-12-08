@@ -260,7 +260,7 @@ li{margin:3px 0;}
 <body>
 <div class="topbar">
   <div>
-    <div class="title">27考研政治一页纸 · 记忆手册 <span style="font-size:12px;color:var(--red);font-weight:700;">v0.2.6</span></div>
+    <div class="title">27考研政治一页纸 · 记忆手册 <span style="font-size:12px;color:var(--red);font-weight:700;">v0.2.7</span></div>
     <div class="sub">选择题考点｜口诀全保留｜重点可自测 · 原书主编 澄潇宇</div>
   </div>
   <div class="filter" id="filters">
@@ -2200,6 +2200,7 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
   var starred = {};    // key -> true
   var tempSel = {};    // key -> [letters] 多选临时选择
   var posMap = {};     // mode+cat -> 当前题索引（记录进度，接上次）
+  var randMap = {};    // mode+cat -> {order:[], idx:随机序列中的位置}
 
   function key(id){ return mode + '_' + id; }
   function data(){ return mode === 'choice' ? CHOICE_DATA : TF_DATA; }
@@ -2211,6 +2212,7 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
       localStorage.setItem('quiz_answered', JSON.stringify(answered));
       localStorage.setItem('quiz_starred', JSON.stringify(starred));
       localStorage.setItem('quiz_pos', JSON.stringify(posMap));
+      localStorage.setItem('quiz_rand', JSON.stringify(randMap));
     }catch(e){}
   }
   function load(){
@@ -2218,9 +2220,11 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
       var a = localStorage.getItem('quiz_answered');
       var s = localStorage.getItem('quiz_starred');
       var p = localStorage.getItem('quiz_pos');
+      var r = localStorage.getItem('quiz_rand');
       if(a) answered = JSON.parse(a);
       if(s) starred = JSON.parse(s);
       if(p) posMap = JSON.parse(p);
+      if(r) randMap = JSON.parse(r);
     }catch(e){}
   }
   load();
@@ -2228,18 +2232,38 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
   // 记录当前进度（当前模式+分类 → 题索引）
   function savePos(){
     var pk = posKey();
-    if(randomMode) return; // 随机模式不记顺序进度
+    if(randomMode){
+      // 随机模式：记录随机序列 + 序列中的位置
+      var idxInOrder = randomOrder.indexOf(curIndex);
+      randMap[pk] = {order: randomOrder.slice(), idx: idxInOrder >= 0 ? idxInOrder : 0};
+      save();
+      return;
+    }
     posMap[pk] = curIndex;
     save();
   }
   // 恢复当前模式+分类的进度
   function restorePos(){
     var pk = posKey();
-    if(posMap[pk] !== undefined && posMap[pk] !== null){
-      curIndex = Math.min(posMap[pk], curList.length - 1);
-      if(curIndex < 0) curIndex = 0;
-    } else {
-      curIndex = 0;
+    // 普通顺序模式
+    if(!randomMode){
+      if(posMap[pk] !== undefined && posMap[pk] !== null){
+        curIndex = Math.min(posMap[pk], curList.length - 1);
+        if(curIndex < 0) curIndex = 0;
+      } else {
+        curIndex = 0;
+      }
+      return;
+    }
+    // 随机模式：恢复上次的随机序列和位置
+    if(randMap[pk] && randMap[pk].order && randMap[pk].order.length){
+      randomOrder = randMap[pk].order.slice();
+      var idx = randMap[pk].idx;
+      if(idx !== undefined && idx >= 0 && idx < randomOrder.length){
+        curIndex = randomOrder[idx];
+      } else if(randomOrder.length){
+        curIndex = randomOrder[0];
+      }
     }
   }
 
@@ -2452,16 +2476,25 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
       randomMode = !randomMode;
       var btn = document.getElementById('qShuffle');
       if(randomMode){
-        // 随机模式只从未做的题中抽取，保持已做题目状态（翻看仍可见，随机不再重复出）
-        var pool = [];
-        for(var pi=0; pi<curList.length; pi++){ if(!answered[key(curList[pi].id)]) pool.push(pi); }
-        randomOrder = shuffle(pool);
-        curIndex = randomOrder.length ? randomOrder[0] : (curList.length ? 0 : 0);
+        // 随机模式只从未做的题中抽取；若上次有保存的随机序列则恢复，否则重新洗牌
+        var pk = posKey();
+        var savedRand = randMap[pk];
+        if(savedRand && savedRand.order && savedRand.order.length){
+          randomOrder = savedRand.order.slice();
+          var si = savedRand.idx;
+          curIndex = (si !== undefined && si >= 0 && si < randomOrder.length) ? randomOrder[si] : randomOrder[0];
+        } else {
+          var pool = [];
+          for(var pi=0; pi<curList.length; pi++){ if(!answered[key(curList[pi].id)]) pool.push(pi); }
+          randomOrder = shuffle(pool);
+          curIndex = randomOrder.length ? randomOrder[0] : (curList.length ? 0 : 0);
+        }
         btn.classList.add('rand-on');
         btn.textContent = '🔀 随机中';
       } else {
         randomOrder = [];
-        curIndex = 0;
+        var pk2 = posKey();
+        curIndex = (posMap[pk2] !== undefined) ? Math.min(posMap[pk2], curList.length - 1) : 0;
         btn.classList.remove('rand-on');
         btn.textContent = '🔀 随机抽题';
       }
@@ -2496,7 +2529,7 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
     }
     if(t.id==='qReset'){
       if(confirm('确定重置全部做题记录和标记吗？')){
-        answered={}; starred={}; tempSel={}; posMap={}; save();
+        answered={}; starred={}; tempSel={}; posMap={}; randMap={}; save();
         updateCounts(); render();
       }
       return;
