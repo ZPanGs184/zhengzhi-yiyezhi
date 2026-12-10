@@ -255,12 +255,36 @@ li{margin:3px 0;}
 .tabbar .tab{flex:1; border:1px solid var(--line); background:var(--card2); border-radius:8px; padding:9px 0; font-size:14px; font-weight:700; cursor:pointer; color:var(--sub); text-align:center;}
 .tabbar .tab.on{background:var(--red); color:#fff; border-color:var(--red);}
 .tabbar .tab.tj.on{background:#7a6fa0; border-color:#7a6fa0;}
+
+/* ============ 肖四专题 ============ */
+.x4-chips{display:flex; gap:6px; flex-wrap:wrap; margin:8px 0 14px;}
+.x4-sec{margin-bottom:16px;}
+.x4{background:var(--card); border:1px solid var(--line); border-radius:12px;
+  margin-bottom:12px; overflow:hidden;}
+.x4-head{display:flex; align-items:baseline; gap:10px; padding:10px 14px;
+  cursor:pointer; user-select:none; border-bottom:1px solid transparent;}
+.x4.open .x4-head{border-bottom-color:var(--line);}
+.x4-no{font-weight:700; color:var(--sub); font-size:12px; white-space:nowrap;}
+.x4-name{font-weight:700; font-size:15px; flex:1;}
+.x4-arrow{color:var(--sub); font-size:12px; transition:transform .2s;}
+.x4.open .x4-arrow{transform:rotate(90deg);}
+.x4-body{display:none; padding:6px 14px 12px;}
+.x4.open .x4-body{display:block;}
+.qinfo{background:var(--blue-bg); border-left:4px solid var(--blue);
+  border-radius:6px; padding:8px 12px; margin:8px 0; font-size:13px; line-height:1.7;}
+.qinfo .q-line{margin:2px 0;}
+.qinfo .q-range{color:var(--sub); font-size:12px;}
+.pr-title{font-weight:700; font-size:15px; color:var(--red); margin:12px 0 6px;}
+.step{margin:8px 0;}
+.step-tag{font-size:12px; font-weight:700; color:var(--orange); margin-bottom:3px;}
+.step-text{font-size:14px; line-height:1.7;}
+.step-text .mask{display:block; padding:4px 8px; margin-top:2px;}
 </style>
 </head>
 <body>
 <div class="topbar">
   <div>
-    <div class="title">27考研政治一页纸 · 记忆手册 <span style="font-size:12px;color:var(--red);font-weight:700;">v0.2.7</span></div>
+    <div class="title">27考研政治一页纸 · 记忆手册 <span style="font-size:12px;color:var(--red);font-weight:700;">v0.2.8</span></div>
     <div class="sub">选择题考点｜口诀全保留｜重点可自测 · 原书主编 澄潇宇</div>
   </div>
   <div class="filter" id="filters">
@@ -286,6 +310,7 @@ li{margin:3px 0;}
   <button class="tab on" data-view="know" onclick="switchView('know')">📖 知识点</button>
   <button class="tab" data-view="choice" onclick="switchView('choice')">📝 遴选题</button>
   <button class="tab tj" data-view="judge" onclick="switchView('judge')">⚖️ 判断题</button>
+  <button class="tab" data-view="xiao4" onclick="switchView('xiao4')">🎯 肖四</button>
 </div>
 
 <div class="wrap" id="viewKnow">
@@ -2123,7 +2148,7 @@ var maskOn = true;
 document.addEventListener('click', function(e){
   if(e.target && e.target.id === 'maskToggle'){
     maskOn = !maskOn;
-    document.querySelectorAll('.mask').forEach(function(el){
+    document.querySelectorAll('#viewKnow .mask').forEach(function(el){
       if(maskOn){ el.classList.remove('show'); } else { el.classList.add('show'); }
     });
     e.target.textContent = maskOn ? '👁 遮挡：开' : '👁 遮挡：关';
@@ -2147,6 +2172,304 @@ document.addEventListener('click', function(e){
 </div>
 
 </div><!-- /.wrap -->
+<div class="wrap" id="viewXiao4" style="display:none;">
+<div class="sec-head" style="margin-bottom:6px;">
+  <span class="sec-tag" style="background:#c0392b;">肖四</span>
+  <h2>🎯 肖四专题 · 马原分析题背诵（大牙精讲版）</h2>
+</div>
+<div class="x4-chips" id="x4Filters">
+    <button class="chip on" data-xf="all">全部</button>
+    <button class="chip" data-xf="wwl">唯物论</button>
+    <button class="chip" data-xf="bzf">辩证法</button>
+    <button class="chip" data-xf="rsl">认识论</button>
+    <button class="chip" data-xf="wwsg">唯物史观</button>
+    <button class="mtoggle" id="x4MaskToggle" style="margin-left:auto;">👁 遮挡：开</button>
+</div>
+
+  <section class="x4-sec" data-xcat="wwl">
+    <div class="sec-head"><span class="sec-tag" style="background:#c0392b;">唯物论</span></div>
+  <div class="x4">
+    <div class="x4-head" onclick="this.parentNode.classList.toggle('open')"><span class="x4-no">1</span><span class="x4-name">主观能动性与客观规律性的关系</span><span class="x4-arrow">▶</span></div>
+    <div class="x4-body">
+      <div class="qinfo">
+        <div class="q-line">对应题目：第二套卷（1）</div>
+        <div class="q-line">题干：运用主观能动性与客观规律性相统一的原理，分析为什么要“把需要和可能统一起来”。</div>
+        <div class="q-line q-range">适用范围：环境治理、科技攻关、大型工程中，人类在尊重规律的前提下取得成果。</div>
+      </div>
+      <div class="pr-title">原理：主观能动性与客观规律性的辩证统一</div>
+    <div class="step"><div class="step-tag">第一步 · 抛出考点</div><div class="step-text"><span class="mask">正确认识和把握物质与意识的辩证关系，必须处理好主观能动性与客观规律性之间的关系。</span></div></div>
+    <div class="step"><div class="step-tag">第二步 · 解释考点</div><div class="step-text">无</div></div>
+    <div class="step"><div class="step-tag">第三步 · 阐明关系</div><div class="step-text"><span class="mask">首先，尊重客观规律是正确发挥主观能动性的前提。人们只有在认识和掌握客观规律的前提下，才能达到认识世界与改造世界的目的。其次，人们只有充分发挥主观能动性，才能正确认识规律和利用规律，并按照客观规律办事，以满足人类自身的需要。</span></div></div>
+    <div class="step"><div class="step-tag">第四步 · 方法论</div><div class="step-text"><span class="mask">要求我们想问题、办事情，要把尊重客观规律和发挥主观能动性有机地结合起来。</span></div></div>
+    <div class="step"><div class="step-tag">第五步 · 结合材料</div><div class="step-text"><span class="mask">“需要”体现发展所需与群众所盼；“可能”反映现实因素与客观条件。“把需要和可能统一起来”就是要在实践中处理好主观能动性和客观规律性的关系。（这段不要背）</span></div></div>
+    </div>
+  </div>
+  <div class="x4">
+    <div class="x4-head" onclick="this.parentNode.classList.toggle('open')"><span class="x4-no">2</span><span class="x4-name">正确处理人与自然的关系</span><span class="x4-arrow">▶</span></div>
+    <div class="x4-body">
+      <div class="qinfo">
+        <div class="q-line">对应题目：第三套卷（1）</div>
+        <div class="q-line">题干：为什么“只见人、不见绿树”要不得，“只见树木、不见人”同样不足取？</div>
+        <div class="q-line q-range">适用范围：为什么必须重视保护自然资源和生态环境？环境治理中该如何做？如何看待环境污染问题？</div>
+      </div>
+      <div class="pr-title">原理：正确处理人与自然的关系</div>
+    <div class="step"><div class="step-tag">第①点</div><div class="step-text"><span class="mask">自然地理环境是人类社会生存和发展永恒的、必要的条件，是人们生活生产的自然基础。</span></div></div>
+    <div class="step"><div class="step-tag">第②点</div><div class="step-text"><span class="mask">当今世界出现的生态、环境、人口、资源等全球危机问题，并不单纯是自然系统内平衡关系的严重破坏，实际上也是人与自然关系的严重失衡。</span></div></div>
+    <div class="step"><div class="step-tag">第③点</div><div class="step-text"><span class="mask">马克思主义认为，应当合理地调节人与自然之间的物质变换，在最无愧于和最适合人类本性的条件下进行这种物质变换。</span></div></div>
+    <div class="step"><div class="step-tag">方法论</div><div class="step-text"><span class="mask">人类必须尊重自然、顺应自然、保护自然。</span></div></div>
+    </div>
+  </div>
+  </section>
+  <section class="x4-sec" data-xcat="bzf">
+    <div class="sec-head"><span class="sec-tag" style="background:#d96c1a;">辩证法</span></div>
+  <div class="x4">
+    <div class="x4-head" onclick="this.parentNode.classList.toggle('open')"><span class="x4-no">1</span><span class="x4-name">事物联系的普遍性原理</span><span class="x4-arrow">▶</span></div>
+    <div class="x4-body">
+      <div class="qinfo">
+        <div class="q-line">对应题目：第三套卷（2）</div>
+        <div class="q-line">题干：“光伏羊”的生态闭环对我们以创新思维处理人和自然的关系有何启示？</div>
+        <div class="q-line q-range">适用范围：A 与 B 相联系、B 与 C 相联系，ABC 同处一个统一体。例如山水林田草一体化治理。</div>
+      </div>
+      <div class="pr-title">本题共 2 个原理（★为本条目对应部分）</div>
+      <div class="pr-title">★原理一：联系</div>
+    <div class="step"><div class="step-tag">第一步 · 抛出考点</div><div class="step-text"><span class="mask">联系的观点是唯物辩证法的总观点和总特征之一。世界上的万事万物是相互联系的。</span></div></div>
+    <div class="step"><div class="step-tag">第二步 · 解释考点</div><div class="step-text"><span class="mask">联系具有普遍性。任何事物都不能孤立存在，都同其他事物处于一定的联系之中。整个世界是相互联系的统一整体。联系具有条件性。在尊重客观规律的前提下，人可以改变和创造条件，推动事物朝着有利于自身的方向发展。</span></div></div>
+    <div class="step"><div class="step-tag">第三步 · 阐明关系</div><div class="step-text">无</div></div>
+    <div class="step"><div class="step-tag">第四步 · 方法论</div><div class="step-text">无</div></div>
+    <div class="step"><div class="step-tag">第五步 · 结合材料</div><div class="step-text">略</div></div>
+      <div class="pr-title">原理二：创新思维能力</div>
+    <div class="step"><div class="step-tag">第①点</div><div class="step-text"><span class="mask">创新思维能力是对常规思维的突破，是破除迷信，超越陈规，善于因时制宜、知难而进、开拓创新的能力。</span></div></div>
+    <div class="step"><div class="step-tag">第②点</div><div class="step-text"><span class="mask">创新思维能力意味着不墨守成规，在求新、求变中创造性地提出问题和解决问题。</span></div></div>
+    </div>
+  </div>
+  <div class="x4">
+    <div class="x4-head" onclick="this.parentNode.classList.toggle('open')"><span class="x4-no">2</span><span class="x4-name">矛盾的普遍性与特殊性</span><span class="x4-arrow">▶</span></div>
+    <div class="x4-body">
+      <div class="qinfo">
+        <div class="q-line">对应题目：第一套卷（1）</div>
+        <div class="q-line">题干：为什么说学习义乌发展经验主要不在于学习义乌的一些“具体做法和独特之处”，而是要宜粮则粮、宜农则农，宜工则工、宜商则商，“探索走出符合各自实际的高质量发展之路”？</div>
+        <div class="q-line q-range">适用范围：题干出现精准施策、对症下药、因地制宜、一人一方、分清主次、具体问题具体分析，可用此原理。</div>
+      </div>
+      <div class="pr-title">原理：矛盾的普遍性与特殊性的辩证关系</div>
+    <div class="step"><div class="step-tag">第一步 · 抛出考点</div><div class="step-text"><span class="mask">事物的矛盾既具有普遍性，又具有特殊性，是二者的辩证统一。</span></div></div>
+    <div class="step"><div class="step-tag">第二步 · 解释考点</div><div class="step-text"><span class="mask">矛盾的普遍性，即矛盾无处不在、无时不有。矛盾的特殊性，即各个具体事物的矛盾、每一个矛盾的各个方面在发展的不同阶段上各有其特点。矛盾的特殊性决定了事物的不同性质。只有具体分析矛盾的特殊性，才能认清事物的本质和发展规律。</span></div></div>
+    <div class="step"><div class="step-tag">第三步 · 阐明关系</div><div class="step-text"><span class="mask">矛盾的普遍性即矛盾的共性，矛盾的特殊性即矛盾的个性。任何现实存在的事物都是共性与个性的统一，共性寓于个性之中，个性离不开共性。</span></div></div>
+    <div class="step"><div class="step-tag">第四步 · 方法论</div><div class="step-text">无</div></div>
+    <div class="step"><div class="step-tag">第五步 · 结合材料</div><div class="step-text"><span class="mask">学习义乌发展经验要宜粮则粮、宜农则农，宜工则工、宜商则商，体现了因地制宜的要求，体现了矛盾普遍性与特殊性辩证关系的哲学原理要求。（这段是题干内容，不要背）</span></div></div>
+    </div>
+  </div>
+  <div class="x4">
+    <div class="x4-head" onclick="this.parentNode.classList.toggle('open')"><span class="x4-no">3</span><span class="x4-name">矛盾的同一性与斗争性</span><span class="x4-arrow">▶</span></div>
+    <div class="x4-body">
+      <div class="qinfo">
+        <div class="q-line">对应题目：第四套卷（2）</div>
+        <div class="q-line">题干：“新与旧并非对立，完全可以相融，旧中也能出新”，“两股力量相互支撑、协同发力”体现了怎样的辩证思维？</div>
+        <div class="q-line q-range">适用范围：题干出现“危”与“机”、成功与失败、好与坏、新与旧、有利与不利、否极泰来、福祸相依等，可用此原理。</div>
+      </div>
+      <div class="pr-title">本题共 2 个原理（★为本条目对应部分）</div>
+      <div class="pr-title">★原理一：矛盾的同一性与斗争性</div>
+    <div class="step"><div class="step-tag">第一步 · 抛出考点</div><div class="step-text"><span class="mask">矛盾的同一性和斗争性是矛盾的两种基本属性。</span></div></div>
+    <div class="step"><div class="step-tag">第二步 · 解释考点</div><div class="step-text"><span class="mask">同一性是指矛盾双方相互依存、相互贯通的性质和趋势；斗争性是指矛盾双方相互排斥、相互分离的性质和趋势。</span></div></div>
+    <div class="step"><div class="step-tag">第三步 · 阐明关系</div><div class="step-text"><span class="mask">矛盾的同一性与斗争性是辩证统一的关系，斗争性寓于同一性之中，同一性通过斗争性体现出来。矛盾的同一性与斗争的辩证运动，推动了事物的发展。</span></div></div>
+    <div class="step"><div class="step-tag">第四步 · 方法论</div><div class="step-text"><span class="mask">该原理说明事物的发展不仅表现为“相反相成”，而且表现为“相辅相成”，这就要求我们在分析解决矛盾时，必须在对立中把握同一，在同一中把握对立，促进事物的转化。</span></div></div>
+      <div class="pr-title">原理二：辩证思维能力</div>
+    <div class="step"><div class="step-tag">内容</div><div class="step-text"><span class="mask">辩证思维要求我们用联系、发展、全面的观点看问题，把握事物的本质和发展规律。在对立中把握同一、在同一中把握对立，运用辩证思维谋划事业发展。</span></div></div>
+    </div>
+  </div>
+  <div class="x4">
+    <div class="x4-head" onclick="this.parentNode.classList.toggle('open')"><span class="x4-no">4</span><span class="x4-name">辩证思维、系统思维、创新思维</span><span class="x4-arrow">▶</span></div>
+    <div class="x4-body">
+      <div class="qinfo">
+        <div class="q-line">原理储备</div>
+        <div class="q-line">题干：无</div>
+        <div class="q-line q-range">适用范围：三种思维能力作为分析题的原理储备。</div>
+      </div>
+      <div class="pr-title">一、辩证思维能力</div>
+    <div class="step"><div class="step-tag">第①点</div><div class="step-text"><span class="mask">辩证思维就是在分析和解决问题时贯彻运用唯物辩证法的基本观点和方法，辩证思维要求我们用联系、发展、全面的观点看问题，把握事物的本质和发展规律。在对立中把握同一、在同一中把握对立，运用辩证思维谋划事业发展。</span></div></div>
+      <div class="pr-title">二、系统思维能力</div>
+    <div class="step"><div class="step-tag">第①点</div><div class="step-text"><span class="mask">万事万物是相互联系、相互依存的，只有用普遍联系的、全面系统的、发展变化的观点，观察事物，才能把握事物发展规律。</span></div></div>
+    <div class="step"><div class="step-tag">第②点</div><div class="step-text"><span class="mask">坚持系统思维，就是要把事物放在普遍联系的系统中来把握，在动态过程中把握事物，力求获得问题的最优解。</span></div></div>
+      <div class="pr-title">三、创新思维能力</div>
+    <div class="step"><div class="step-tag">第①点</div><div class="step-text"><span class="mask">创新思维是对常规思维的突破，意味着不墨守成规，在求新、求变中创造性地提出问题和解决问题。</span></div></div>
+    </div>
+  </div>
+  </section>
+  <section class="x4-sec" data-xcat="rsl">
+    <div class="sec-head"><span class="sec-tag" style="background:#1f6fa0;">认识论</span></div>
+  <div class="x4">
+    <div class="x4-head" onclick="this.parentNode.classList.toggle('open')"><span class="x4-no">1</span><span class="x4-name">认识过程中非理性因素的重要性</span><span class="x4-arrow">▶</span></div>
+    <div class="x4-body">
+      <div class="qinfo">
+        <div class="q-line">对应题目：四套卷未出（知识板块中的原理储备）</div>
+        <div class="q-line">题干：无</div>
+        <div class="q-line q-range">适用范围：题干或材料中，如果在说明联想、信念、意志、想象、精神的作用，可用此原理。</div>
+      </div>
+      <div class="pr-title">原理内容</div>
+    <div class="step"><div class="step-tag">第一步 · 抛出考点</div><div class="step-text"><span class="mask">在认识的辩证运动中，我们既要注重理性因素的作用，同时也不可忽视非理性因素的重要作用。</span></div></div>
+    <div class="step"><div class="step-tag">第二步 · 解释考点</div><div class="step-text"><span class="mask">非理性因素主要是指认识主体的情感和意志。非理性因素对于人的认识能力和认识活动具有激活、驱动和控制作用。</span></div></div>
+    <div class="step"><div class="step-tag">第三步 · 阐明关系</div><div class="step-text">无</div></div>
+    <div class="step"><div class="step-tag">第四步 · 方法论</div><div class="step-text"><span class="mask">要求我们在实践活动中，必须重视非理性因素的作用。</span></div></div>
+    <div class="step"><div class="step-tag">第五步 · 结合材料</div><div class="step-text">无</div></div>
+    </div>
+  </div>
+  <div class="x4">
+    <div class="x4-head" onclick="this.parentNode.classList.toggle('open')"><span class="x4-no">2</span><span class="x4-name">实践与认识的辩证关系</span><span class="x4-arrow">▶</span></div>
+    <div class="x4-body">
+      <div class="qinfo">
+        <div class="q-line">对应题目：第二套卷（2）</div>
+        <div class="q-line">题干：说明把读“有字书”和读“无字书”结合起来所体现的认识论原理。</div>
+        <div class="q-line q-range">适用范围：题干或材料说明去做什么必须学习理论、阐述理论与实践关系可用此原理；或题干明确指明“从实践与认识的辩证关系原理说明……”。</div>
+      </div>
+      <div class="pr-title">本题共 2 个原理（★为本条目对应部分）</div>
+      <div class="pr-title">★原理一：实践与认识的辩证关系</div>
+    <div class="step"><div class="step-tag">第一步 · 抛出考点</div><div class="step-text"><span class="mask">实践与认识是辩证统一的关系。</span></div></div>
+    <div class="step"><div class="step-tag">第二步 · 解释考点</div><div class="step-text"><span class="mask">实践是人类能动地改造世界的社会性的物质活动。认识的本质是主体在实践的基础上对客体的能动反映。</span></div></div>
+    <div class="step"><div class="step-tag">第三步 · 阐明关系</div><div class="step-text"><span class="mask">一方面，实践决定认识，实践是认识的来源、认识发展的动力、认识的目的、检验认识真理性的唯一标准。另一方面，认识对实践具有能动反作用，正确认识能推动实践的发展，错误认识会阻碍实践的发展。实践与认识的辩证运动，是实践、认识、再实践、再认识，循环往复无限发展的过程。</span></div></div>
+    <div class="step"><div class="step-tag">第四步 · 方法论</div><div class="step-text">无</div></div>
+    <div class="step"><div class="step-tag">第五步 · 结合材料</div><div class="step-text">略</div></div>
+      <div class="pr-title">原理二：实践创新与理论创新</div>
+    <div class="step"><div class="step-tag">第一步 · 抛出考点</div><div class="step-text"><span class="mask">人类认识世界改造世界的过程，是一个包含创新的发展过程，创新主要包括实践创新和理论创新两个方面。</span></div></div>
+    <div class="step"><div class="step-tag">第二步 · 解释考点</div><div class="step-text">无</div></div>
+    <div class="step"><div class="step-tag">第三步 · 阐明关系</div><div class="step-text"><span class="mask">一方面实践创新为理论创新提供不竭动力，另一方面理论创新为实践创新提供了科学的行动指南。</span></div></div>
+    <div class="step"><div class="step-tag">第四步 · 方法论</div><div class="step-text"><span class="mask">我们要努力实现实践创新与理论创新的良性互动。</span></div></div>
+    <div class="step"><div class="step-tag">第五步 · 结合材料</div><div class="step-text">略</div></div>
+    </div>
+  </div>
+  <div class="x4">
+    <div class="x4-head" onclick="this.parentNode.classList.toggle('open')"><span class="x4-no">3</span><span class="x4-name">实践的真理尺度与价值尺度的辩证统一关系</span><span class="x4-arrow">▶</span></div>
+    <div class="x4-body">
+      <div class="qinfo">
+        <div class="q-line">对应题目：第四套卷（1）</div>
+        <div class="q-line">题干：如何理解“人工智能技术发展越是一日千里，向上向善、造福人类的方向越要正确锚定，监管治理的尺度越要精准把握”？</div>
+        <div class="q-line q-range">适用范围：环境治理、科技发展、大型工程中，我们做什么是为了满足人类自身的需要、要造福人类，可用此原理。</div>
+      </div>
+      <div class="pr-title">本题共 2 个原理（★为本条目对应部分）</div>
+      <div class="pr-title">原理一：科学技术对人类社会发展的作用</div>
+    <div class="step"><div class="step-tag">第一步 · 抛出考点</div><div class="step-text"><span class="mask">科学技术是推动社会文明进步的重要力量。但是，科学技术的发展是一把“双刃剑”。</span></div></div>
+    <div class="step"><div class="step-tag">第二步 · 解释考点</div><div class="step-text"><span class="mask">科学技术在促进经济和社会发展造福于人类的同时，也可能在一定条件下对人类的生存和发展带来消极后果。科学技术的作用会受到主客观条件的制约。</span></div></div>
+    <div class="step"><div class="step-tag">第三步 · 阐明关系</div><div class="step-text">无</div></div>
+    <div class="step"><div class="step-tag">第四步 · 方法论</div><div class="step-text"><span class="mask">我们必须要用合理的社会制度保障科学技术的正确运用，使科学技术为人类造福。</span></div></div>
+      <div class="pr-title">★原理二：实践的真理尺度与价值尺度</div>
+    <div class="step"><div class="step-tag">第一步 · 抛出考点</div><div class="step-text"><span class="mask">任何成功的实践都是真理尺度和价值尺度的统一。</span></div></div>
+    <div class="step"><div class="step-tag">第二步 · 解释考点</div><div class="step-text"><span class="mask">实践的真理尺度是指实践中人们必须遵循真理的指导。实践的价值尺度是指在实践中人们按照自己的尺度和需要去认识世界和改造世界。</span></div></div>
+    <div class="step"><div class="step-tag">第三步 · 阐明关系</div><div class="step-text"><span class="mask">实践的真理尺度和价值尺度是辩证统一的关系。一方面，价值尺度必须以真理为前提。另一方面，人类自身需要的内在尺度，推动着人们不断发现新的真理。</span></div></div>
+    <div class="step"><div class="step-tag">第四步 · 方法论</div><div class="step-text">无</div></div>
+    <div class="step"><div class="step-tag">第五步 · 结合材料</div><div class="step-text">略</div></div>
+    </div>
+  </div>
+  <div class="x4">
+    <div class="x4-head" onclick="this.parentNode.classList.toggle('open')"><span class="x4-no">4</span><span class="x4-name">守正创新——理论创新与实践创新的良性互动</span><span class="x4-arrow">▶</span></div>
+    <div class="x4-body">
+      <div class="qinfo">
+        <div class="q-line">对应题目：第二套卷（2）</div>
+        <div class="q-line">题干：说明把读“有字书”和读“无字书”结合起来所体现的认识论原理。</div>
+        <div class="q-line q-range">适用范围：一般会直接点明考点，或在材料题干中明确指出“创新”。</div>
+      </div>
+      <div class="pr-title">本题共 2 个原理（★为本条目对应部分）</div>
+      <div class="pr-title">原理一：实践与认识的辩证关系</div>
+    <div class="step"><div class="step-tag">第一步 · 抛出考点</div><div class="step-text"><span class="mask">实践与认识是辩证统一的关系。</span></div></div>
+    <div class="step"><div class="step-tag">第二步 · 解释考点</div><div class="step-text"><span class="mask">实践是人类能动地改造世界的社会性的物质活动。认识的本质是主体在实践的基础上对客体的能动反映。</span></div></div>
+    <div class="step"><div class="step-tag">第三步 · 阐明关系</div><div class="step-text"><span class="mask">一方面，实践决定认识，实践是认识的来源、认识发展的动力、认识的目的、检验认识真理性的唯一标准。另一方面，认识对实践具有能动反作用，正确认识能推动实践的发展，错误认识会阻碍实践的发展。实践与认识的辩证运动，是实践、认识、再实践、再认识，循环往复无限发展的过程。</span></div></div>
+    <div class="step"><div class="step-tag">第四步 · 方法论</div><div class="step-text">无</div></div>
+    <div class="step"><div class="step-tag">第五步 · 结合材料</div><div class="step-text">略</div></div>
+      <div class="pr-title">★原理二：实践创新与理论创新</div>
+    <div class="step"><div class="step-tag">第一步 · 抛出考点</div><div class="step-text"><span class="mask">人类认识世界改造世界的过程，是一个包含创新的发展过程，创新主要包括实践创新和理论创新两个方面。</span></div></div>
+    <div class="step"><div class="step-tag">第二步 · 解释考点</div><div class="step-text">无</div></div>
+    <div class="step"><div class="step-tag">第三步 · 阐明关系</div><div class="step-text"><span class="mask">一方面实践创新为理论创新提供不竭动力，另一方面理论创新为实践创新提供了科学的行动指南。</span></div></div>
+    <div class="step"><div class="step-tag">第四步 · 方法论</div><div class="step-text"><span class="mask">我们要努力实现实践创新与理论创新的良性互动。</span></div></div>
+    <div class="step"><div class="step-tag">第五步 · 结合材料</div><div class="step-text">略</div></div>
+    </div>
+  </div>
+  </section>
+  <section class="x4-sec" data-xcat="wwsg">
+    <div class="sec-head"><span class="sec-tag" style="background:#2e8b57;">唯物史观</span></div>
+  <div class="x4">
+    <div class="x4-head" onclick="this.parentNode.classList.toggle('open')"><span class="x4-no">1</span><span class="x4-name">科学技术的作用</span><span class="x4-arrow">▶</span></div>
+    <div class="x4-body">
+      <div class="qinfo">
+        <div class="q-line">对应题目：第四套卷（1）</div>
+        <div class="q-line">题干：如何理解“人工智能技术发展越是一日千里，向上向善、造福人类的方向越要正确锚定，监管治理的尺度越要精准把握”？</div>
+        <div class="q-line q-range">适用范围：当今社会出现什么新技术、利用了什么新技术、新技术暴露出哪些问题。</div>
+      </div>
+      <div class="pr-title">本题共 2 个原理（★为本条目对应部分）</div>
+      <div class="pr-title">★原理一：科学技术对人类社会发展的作用</div>
+    <div class="step"><div class="step-tag">第一步 · 抛出考点</div><div class="step-text"><span class="mask">科学技术是推动社会文明进步的重要力量。但是，科学技术的发展是一把“双刃剑”。</span></div></div>
+    <div class="step"><div class="step-tag">第二步 · 解释考点</div><div class="step-text"><span class="mask">科学技术在促进经济和社会发展造福于人类的同时，也可能在一定条件下对人类的生存和发展带来消极后果。科学技术的作用会受到主客观条件的制约。</span></div></div>
+    <div class="step"><div class="step-tag">第三步 · 阐明关系</div><div class="step-text">无</div></div>
+    <div class="step"><div class="step-tag">第四步 · 方法论</div><div class="step-text"><span class="mask">我们必须要用合理的社会制度保障科学技术的正确运用，使科学技术为人类造福。</span></div></div>
+      <div class="pr-title">原理二：实践的真理尺度与价值尺度</div>
+    <div class="step"><div class="step-tag">第一步 · 抛出考点</div><div class="step-text"><span class="mask">任何成功的实践都是真理尺度和价值尺度的统一。</span></div></div>
+    <div class="step"><div class="step-tag">第二步 · 解释考点</div><div class="step-text"><span class="mask">实践的真理尺度是指实践中人们必须遵循真理的指导。实践的价值尺度是指在实践中人们按照自己的尺度和需要去认识世界和改造世界。</span></div></div>
+    <div class="step"><div class="step-tag">第三步 · 阐明关系</div><div class="step-text"><span class="mask">实践的真理尺度和价值尺度是辩证统一的关系。一方面，价值尺度必须以真理为前提。另一方面，人类自身需要的内在尺度，推动着人们不断发现新的真理。</span></div></div>
+    <div class="step"><div class="step-tag">第四步 · 方法论</div><div class="step-text">无</div></div>
+    <div class="step"><div class="step-tag">第五步 · 结合材料</div><div class="step-text">略</div></div>
+    </div>
+  </div>
+  <div class="x4">
+    <div class="x4-head" onclick="this.parentNode.classList.toggle('open')"><span class="x4-no">2</span><span class="x4-name">人民群众在历史发展中的作用</span><span class="x4-arrow">▶</span></div>
+    <div class="x4-body">
+      <div class="qinfo">
+        <div class="q-line">对应题目：第一套卷（2）</div>
+        <div class="q-line">题干：“从全局谋划一城”，“尊重群众首创精神”对我们有何启示？</div>
+        <div class="q-line q-range">适用范围：题干或材料突出“尊重人民群众的首创精神”“必须以人民为中心”“坚持人民立场”等，说明人民群众的重要性，可用此原理。</div>
+      </div>
+      <div class="pr-title">本题共 2 个原理（★为本条目对应部分）</div>
+      <div class="pr-title">原理一：系统思维能力</div>
+    <div class="step"><div class="step-tag">第①点</div><div class="step-text"><span class="mask">万事万物是相互联系、相互依存的，只有用普遍联系的、全面系统的、发展变化的观点观察事物，才能把握事物发展规律。</span></div></div>
+    <div class="step"><div class="step-tag">第②点</div><div class="step-text"><span class="mask">坚持系统思维，就是要把事物放在普遍联系的系统中来把握，在动态过程中把握事物，力求获得问题的最优解。</span></div></div>
+      <div class="pr-title">★原理二：人民群众在社会历史发展中的作用</div>
+    <div class="step"><div class="step-tag">第一步 · 抛出考点</div><div class="step-text"><span class="mask">在社会历史发展过程中，人民群众起着决定性的作用。</span></div></div>
+    <div class="step"><div class="step-tag">第二步 · 解释考点</div><div class="step-text"><span class="mask">人民群众是社会物质财富的创造者、社会精神财富的创造者、社会变革的决定力量。</span></div></div>
+    <div class="step"><div class="step-tag">第三步 · 阐明关系</div><div class="step-text">无</div></div>
+    <div class="step"><div class="step-tag">第四步 · 方法论</div><div class="step-text"><span class="mask">我们必须贯彻群众路线，虚心向人民群众学习，尊重群众首创精神。</span></div></div>
+    <div class="step"><div class="step-tag">第五步 · 结合材料</div><div class="step-text"><span class="mask">“尊重群众首创精神”体现了这一原理的要求。</span></div></div>
+    </div>
+  </div>
+  </section>
+
+<div style="margin:18px 0 4px; display:flex; gap:10px; justify-content:center;">
+  <button class="btn" id="x4ExpandAll">全部展开</button>
+  <button class="btn" id="x4CollapseAll" style="background:#8a8378;">全部收起</button>
+</div>
+<div class="footer">
+  依据《27考研肖四 · 马原分析题大牙精讲背诵版》整理<br>
+  灰条点一下显示答案；点卡片名展开收起
+</div>
+
+<script>
+// ===== 肖四专题：分类筛选 + 展开/收起 =====
+(function(){
+  var wrap = document.getElementById('viewXiao4');
+  if(!wrap) return;
+  var chips = wrap.querySelectorAll('#x4Filters .chip');
+  function applyFilter(f){
+    chips.forEach(function(c){ c.classList.toggle('on', c.getAttribute('data-xf')===f); });
+    wrap.querySelectorAll('section.x4-sec').forEach(function(sec){
+      sec.style.display = (f==='all' || sec.getAttribute('data-xcat')===f) ? '' : 'none';
+    });
+    window.scrollTo(0,0);
+  }
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){ applyFilter(c.getAttribute('data-xf')); });
+  });
+  var ea = document.getElementById('x4ExpandAll');
+  var ca = document.getElementById('x4CollapseAll');
+  if(ea) ea.addEventListener('click', function(){ wrap.querySelectorAll('.x4').forEach(function(el){ el.classList.add('open'); }); });
+  if(ca) ca.addEventListener('click', function(){ wrap.querySelectorAll('.x4').forEach(function(el){ el.classList.remove('open'); }); });
+  // 独立遮挡开关
+  var mt = document.getElementById('x4MaskToggle');
+  if(mt){
+    mt.addEventListener('click', function(){
+      var on = mt.textContent.indexOf('开') >= 0;
+      wrap.querySelectorAll('.mask').forEach(function(el){
+        if(on){ el.classList.remove('show'); } else { el.classList.add('show'); }
+      });
+      mt.textContent = on ? '👁 遮挡：关' : '👁 遮挡：开';
+    });
+  }
+})();
+</script>
+</div><!-- /.wrap xiao4 -->
 <div id="viewQuiz" style="display:none;">
 <!-- ============ 刷题模块 ============ -->
 <div id="quizApp">
@@ -2610,16 +2933,25 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
   window.switchView = function(v){
     var know = document.getElementById('viewKnow');
     var quiz = document.getElementById('viewQuiz');
+    var xiao4 = document.getElementById('viewXiao4');
     var filters = document.getElementById('filters');
     var mtoggle = document.getElementById('maskToggle');
     if(v==='know'){
       know.style.display='';
       quiz.style.display='none';
+      if(xiao4) xiao4.style.display='none';
       if(filters) filters.style.display='';
+      if(mtoggle) mtoggle.style.display='';
+    } else if(v==='xiao4'){
+      know.style.display='none';
+      quiz.style.display='none';
+      if(xiao4) xiao4.style.display='';
+      if(filters) filters.style.display='none';
       if(mtoggle) mtoggle.style.display='';
     } else {
       know.style.display='none';
       quiz.style.display='';
+      if(xiao4) xiao4.style.display='none';
       if(filters) filters.style.display='none';
       if(mtoggle) mtoggle.style.display='none';
       mode = (v==='judge') ? 'judge' : 'choice';
