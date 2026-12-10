@@ -278,13 +278,12 @@ li{margin:3px 0;}
 .step{margin:8px 0;}
 .step-tag{font-size:12px; font-weight:700; color:var(--orange); margin-bottom:3px;}
 .step-text{font-size:14px; line-height:1.7;}
-.step-text .mask{display:block; padding:4px 8px; margin-top:2px;}
 </style>
 </head>
 <body>
 <div class="topbar">
   <div>
-    <div class="title">27考研政治一页纸 · 记忆手册 <span style="font-size:12px;color:var(--red);font-weight:700;">v0.2.8</span></div>
+    <div class="title">27考研政治一页纸 · 记忆手册 <span style="font-size:12px;color:var(--red);font-weight:700;">v0.2.9</span></div>
     <div class="sub">选择题考点｜口诀全保留｜重点可自测 · 原书主编 澄潇宇</div>
   </div>
   <div class="filter" id="filters">
@@ -2148,7 +2147,7 @@ var maskOn = true;
 document.addEventListener('click', function(e){
   if(e.target && e.target.id === 'maskToggle'){
     maskOn = !maskOn;
-    document.querySelectorAll('#viewKnow .mask').forEach(function(el){
+    document.querySelectorAll('.mask').forEach(function(el){
       if(maskOn){ el.classList.remove('show'); } else { el.classList.add('show'); }
     });
     e.target.textContent = maskOn ? '👁 遮挡：开' : '👁 遮挡：关';
@@ -2183,7 +2182,6 @@ document.addEventListener('click', function(e){
     <button class="chip" data-xf="bzf">辩证法</button>
     <button class="chip" data-xf="rsl">认识论</button>
     <button class="chip" data-xf="wwsg">唯物史观</button>
-    <button class="mtoggle" id="x4MaskToggle" style="margin-left:auto;">👁 遮挡：开</button>
 </div>
 
   <section class="x4-sec" data-xcat="wwl">
@@ -2197,11 +2195,11 @@ document.addEventListener('click', function(e){
         <div class="q-line q-range">适用范围：环境治理、科技攻关、大型工程中，人类在尊重规律的前提下取得成果。</div>
       </div>
       <div class="pr-title">原理：主观能动性与客观规律性的辩证统一</div>
-    <div class="step"><div class="step-tag">第一步 · 抛出考点</div><div class="step-text"><span class="mask">正确认识和把握物质与意识的辩证关系，必须处理好主观能动性与客观规律性之间的关系。</span></div></div>
+    <div class="step"><div class="step-tag">第一步 · 抛出考点</div><div class="step-text">正确认识和把握物质与意识的辩证关系，必须处理好主观能动性与客观规律性之间的关系。</div></div>
     <div class="step"><div class="step-tag">第二步 · 解释考点</div><div class="step-text">无</div></div>
-    <div class="step"><div class="step-tag">第三步 · 阐明关系</div><div class="step-text"><span class="mask">首先，尊重客观规律是正确发挥主观能动性的前提。人们只有在认识和掌握客观规律的前提下，才能达到认识世界与改造世界的目的。其次，人们只有充分发挥主观能动性，才能正确认识规律和利用规律，并按照客观规律办事，以满足人类自身的需要。</span></div></div>
-    <div class="step"><div class="step-tag">第四步 · 方法论</div><div class="step-text"><span class="mask">要求我们想问题、办事情，要把尊重客观规律和发挥主观能动性有机地结合起来。</span></div></div>
-    <div class="step"><div class="step-tag">第五步 · 结合材料</div><div class="step-text"><span class="mask">“需要”体现发展所需与群众所盼；“可能”反映现实因素与客观条件。“把需要和可能统一起来”就是要在实践中处理好主观能动性和客观规律性的关系。（这段不要背）</span></div></div>
+    <div class="step"><div class="step-tag">第三步 · 阐明关系</div><div class="step-text">首先，尊重客观规律是正确发挥主观能动性的前提。人们只有在认识和掌握客观规律的前提下，才能达到认识世界与改造世界的目的。其次，人们只有充分发挥主观能动性，才能正确认识规律和利用规律，并按照客观规律办事，以满足人类自身的需要。</div></div>
+    <div class="step"><div class="step-tag">第四步 · 方法论</div><div class="step-text">要求我们想问题、办事情，要把尊重客观规律和发挥主观能动性有机地结合起来。</div></div>
+    <div class="step"><div class="step-tag">第五步 · 结合材料</div><div class="step-text">“需要”体现发展所需与群众所盼；“可能”反映现实因素与客观条件。“把需要和可能统一起来”就是要在实践中处理好主观能动性和客观规律性的关系。（这段不要背）</div></div>
     </div>
   </div>
   <div class="x4">
@@ -2213,10 +2211,10 @@ document.addEventListener('click', function(e){
         <div class="q-line q-range">适用范围：为什么必须重视保护自然资源和生态环境？环境治理中该如何做？如何看待环境污染问题？</div>
       </div>
       <div class="pr-title">原理：正确处理人与自然的关系</div>
-    <div class="step"><div class="step-tag">第①点</div><div class="step-text"><span class="mask">自然地理环境是人类社会生存和发展永恒的、必要的条件，是人们生活生产的自然基础。</span></div></div>
-    <div class="step"><div class="step-tag">第②点</div><div class="step-text"><span class="mask">当今世界出现的生态、环境、人口、资源等全球危机问题，并不单纯是自然系统内平衡关系的严重破坏，实际上也是人与自然关系的严重失衡。</span></div></div>
-    <div class="step"><div class="step-tag">第③点</div><div class="step-text"><span class="mask">马克思主义认为，应当合理地调节人与自然之间的物质变换，在最无愧于和最适合人类本性的条件下进行这种物质变换。</span></div></div>
-    <div class="step"><div class="step-tag">方法论</div><div class="step-text"><span class="mask">人类必须尊重自然、顺应自然、保护自然。</span></div></div>
+    <div class="step"><div class="step-tag">第①点</div><div class="step-text">自然地理环境是人类社会生存和发展永恒的、必要的条件，是人们生活生产的自然基础。</div></div>
+    <div class="step"><div class="step-tag">第②点</div><div class="step-text">当今世界出现的生态、环境、人口、资源等全球危机问题，并不单纯是自然系统内平衡关系的严重破坏，实际上也是人与自然关系的严重失衡。</div></div>
+    <div class="step"><div class="step-tag">第③点</div><div class="step-text">马克思主义认为，应当合理地调节人与自然之间的物质变换，在最无愧于和最适合人类本性的条件下进行这种物质变换。</div></div>
+    <div class="step"><div class="step-tag">方法论</div><div class="step-text">人类必须尊重自然、顺应自然、保护自然。</div></div>
     </div>
   </div>
   </section>
@@ -2232,14 +2230,14 @@ document.addEventListener('click', function(e){
       </div>
       <div class="pr-title">本题共 2 个原理（★为本条目对应部分）</div>
       <div class="pr-title">★原理一：联系</div>
-    <div class="step"><div class="step-tag">第一步 · 抛出考点</div><div class="step-text"><span class="mask">联系的观点是唯物辩证法的总观点和总特征之一。世界上的万事万物是相互联系的。</span></div></div>
-    <div class="step"><div class="step-tag">第二步 · 解释考点</div><div class="step-text"><span class="mask">联系具有普遍性。任何事物都不能孤立存在，都同其他事物处于一定的联系之中。整个世界是相互联系的统一整体。联系具有条件性。在尊重客观规律的前提下，人可以改变和创造条件，推动事物朝着有利于自身的方向发展。</span></div></div>
+    <div class="step"><div class="step-tag">第一步 · 抛出考点</div><div class="step-text">联系的观点是唯物辩证法的总观点和总特征之一。世界上的万事万物是相互联系的。</div></div>
+    <div class="step"><div class="step-tag">第二步 · 解释考点</div><div class="step-text">联系具有普遍性。任何事物都不能孤立存在，都同其他事物处于一定的联系之中。整个世界是相互联系的统一整体。联系具有条件性。在尊重客观规律的前提下，人可以改变和创造条件，推动事物朝着有利于自身的方向发展。</div></div>
     <div class="step"><div class="step-tag">第三步 · 阐明关系</div><div class="step-text">无</div></div>
     <div class="step"><div class="step-tag">第四步 · 方法论</div><div class="step-text">无</div></div>
     <div class="step"><div class="step-tag">第五步 · 结合材料</div><div class="step-text">略</div></div>
       <div class="pr-title">原理二：创新思维能力</div>
-    <div class="step"><div class="step-tag">第①点</div><div class="step-text"><span class="mask">创新思维能力是对常规思维的突破，是破除迷信，超越陈规，善于因时制宜、知难而进、开拓创新的能力。</span></div></div>
-    <div class="step"><div class="step-tag">第②点</div><div class="step-text"><span class="mask">创新思维能力意味着不墨守成规，在求新、求变中创造性地提出问题和解决问题。</span></div></div>
+    <div class="step"><div class="step-tag">第①点</div><div class="step-text">创新思维能力是对常规思维的突破，是破除迷信，超越陈规，善于因时制宜、知难而进、开拓创新的能力。</div></div>
+    <div class="step"><div class="step-tag">第②点</div><div class="step-text">创新思维能力意味着不墨守成规，在求新、求变中创造性地提出问题和解决问题。</div></div>
     </div>
   </div>
   <div class="x4">
@@ -2251,11 +2249,11 @@ document.addEventListener('click', function(e){
         <div class="q-line q-range">适用范围：题干出现精准施策、对症下药、因地制宜、一人一方、分清主次、具体问题具体分析，可用此原理。</div>
       </div>
       <div class="pr-title">原理：矛盾的普遍性与特殊性的辩证关系</div>
-    <div class="step"><div class="step-tag">第一步 · 抛出考点</div><div class="step-text"><span class="mask">事物的矛盾既具有普遍性，又具有特殊性，是二者的辩证统一。</span></div></div>
-    <div class="step"><div class="step-tag">第二步 · 解释考点</div><div class="step-text"><span class="mask">矛盾的普遍性，即矛盾无处不在、无时不有。矛盾的特殊性，即各个具体事物的矛盾、每一个矛盾的各个方面在发展的不同阶段上各有其特点。矛盾的特殊性决定了事物的不同性质。只有具体分析矛盾的特殊性，才能认清事物的本质和发展规律。</span></div></div>
-    <div class="step"><div class="step-tag">第三步 · 阐明关系</div><div class="step-text"><span class="mask">矛盾的普遍性即矛盾的共性，矛盾的特殊性即矛盾的个性。任何现实存在的事物都是共性与个性的统一，共性寓于个性之中，个性离不开共性。</span></div></div>
+    <div class="step"><div class="step-tag">第一步 · 抛出考点</div><div class="step-text">事物的矛盾既具有普遍性，又具有特殊性，是二者的辩证统一。</div></div>
+    <div class="step"><div class="step-tag">第二步 · 解释考点</div><div class="step-text">矛盾的普遍性，即矛盾无处不在、无时不有。矛盾的特殊性，即各个具体事物的矛盾、每一个矛盾的各个方面在发展的不同阶段上各有其特点。矛盾的特殊性决定了事物的不同性质。只有具体分析矛盾的特殊性，才能认清事物的本质和发展规律。</div></div>
+    <div class="step"><div class="step-tag">第三步 · 阐明关系</div><div class="step-text">矛盾的普遍性即矛盾的共性，矛盾的特殊性即矛盾的个性。任何现实存在的事物都是共性与个性的统一，共性寓于个性之中，个性离不开共性。</div></div>
     <div class="step"><div class="step-tag">第四步 · 方法论</div><div class="step-text">无</div></div>
-    <div class="step"><div class="step-tag">第五步 · 结合材料</div><div class="step-text"><span class="mask">学习义乌发展经验要宜粮则粮、宜农则农，宜工则工、宜商则商，体现了因地制宜的要求，体现了矛盾普遍性与特殊性辩证关系的哲学原理要求。（这段是题干内容，不要背）</span></div></div>
+    <div class="step"><div class="step-tag">第五步 · 结合材料</div><div class="step-text">学习义乌发展经验要宜粮则粮、宜农则农，宜工则工、宜商则商，体现了因地制宜的要求，体现了矛盾普遍性与特殊性辩证关系的哲学原理要求。（这段是题干内容，不要背）</div></div>
     </div>
   </div>
   <div class="x4">
@@ -2268,12 +2266,12 @@ document.addEventListener('click', function(e){
       </div>
       <div class="pr-title">本题共 2 个原理（★为本条目对应部分）</div>
       <div class="pr-title">★原理一：矛盾的同一性与斗争性</div>
-    <div class="step"><div class="step-tag">第一步 · 抛出考点</div><div class="step-text"><span class="mask">矛盾的同一性和斗争性是矛盾的两种基本属性。</span></div></div>
-    <div class="step"><div class="step-tag">第二步 · 解释考点</div><div class="step-text"><span class="mask">同一性是指矛盾双方相互依存、相互贯通的性质和趋势；斗争性是指矛盾双方相互排斥、相互分离的性质和趋势。</span></div></div>
-    <div class="step"><div class="step-tag">第三步 · 阐明关系</div><div class="step-text"><span class="mask">矛盾的同一性与斗争性是辩证统一的关系，斗争性寓于同一性之中，同一性通过斗争性体现出来。矛盾的同一性与斗争的辩证运动，推动了事物的发展。</span></div></div>
-    <div class="step"><div class="step-tag">第四步 · 方法论</div><div class="step-text"><span class="mask">该原理说明事物的发展不仅表现为“相反相成”，而且表现为“相辅相成”，这就要求我们在分析解决矛盾时，必须在对立中把握同一，在同一中把握对立，促进事物的转化。</span></div></div>
+    <div class="step"><div class="step-tag">第一步 · 抛出考点</div><div class="step-text">矛盾的同一性和斗争性是矛盾的两种基本属性。</div></div>
+    <div class="step"><div class="step-tag">第二步 · 解释考点</div><div class="step-text">同一性是指矛盾双方相互依存、相互贯通的性质和趋势；斗争性是指矛盾双方相互排斥、相互分离的性质和趋势。</div></div>
+    <div class="step"><div class="step-tag">第三步 · 阐明关系</div><div class="step-text">矛盾的同一性与斗争性是辩证统一的关系，斗争性寓于同一性之中，同一性通过斗争性体现出来。矛盾的同一性与斗争的辩证运动，推动了事物的发展。</div></div>
+    <div class="step"><div class="step-tag">第四步 · 方法论</div><div class="step-text">该原理说明事物的发展不仅表现为“相反相成”，而且表现为“相辅相成”，这就要求我们在分析解决矛盾时，必须在对立中把握同一，在同一中把握对立，促进事物的转化。</div></div>
       <div class="pr-title">原理二：辩证思维能力</div>
-    <div class="step"><div class="step-tag">内容</div><div class="step-text"><span class="mask">辩证思维要求我们用联系、发展、全面的观点看问题，把握事物的本质和发展规律。在对立中把握同一、在同一中把握对立，运用辩证思维谋划事业发展。</span></div></div>
+    <div class="step"><div class="step-tag">内容</div><div class="step-text">辩证思维要求我们用联系、发展、全面的观点看问题，把握事物的本质和发展规律。在对立中把握同一、在同一中把握对立，运用辩证思维谋划事业发展。</div></div>
     </div>
   </div>
   <div class="x4">
@@ -2285,12 +2283,12 @@ document.addEventListener('click', function(e){
         <div class="q-line q-range">适用范围：三种思维能力作为分析题的原理储备。</div>
       </div>
       <div class="pr-title">一、辩证思维能力</div>
-    <div class="step"><div class="step-tag">第①点</div><div class="step-text"><span class="mask">辩证思维就是在分析和解决问题时贯彻运用唯物辩证法的基本观点和方法，辩证思维要求我们用联系、发展、全面的观点看问题，把握事物的本质和发展规律。在对立中把握同一、在同一中把握对立，运用辩证思维谋划事业发展。</span></div></div>
+    <div class="step"><div class="step-tag">第①点</div><div class="step-text">辩证思维就是在分析和解决问题时贯彻运用唯物辩证法的基本观点和方法，辩证思维要求我们用联系、发展、全面的观点看问题，把握事物的本质和发展规律。在对立中把握同一、在同一中把握对立，运用辩证思维谋划事业发展。</div></div>
       <div class="pr-title">二、系统思维能力</div>
-    <div class="step"><div class="step-tag">第①点</div><div class="step-text"><span class="mask">万事万物是相互联系、相互依存的，只有用普遍联系的、全面系统的、发展变化的观点，观察事物，才能把握事物发展规律。</span></div></div>
-    <div class="step"><div class="step-tag">第②点</div><div class="step-text"><span class="mask">坚持系统思维，就是要把事物放在普遍联系的系统中来把握，在动态过程中把握事物，力求获得问题的最优解。</span></div></div>
+    <div class="step"><div class="step-tag">第①点</div><div class="step-text">万事万物是相互联系、相互依存的，只有用普遍联系的、全面系统的、发展变化的观点，观察事物，才能把握事物发展规律。</div></div>
+    <div class="step"><div class="step-tag">第②点</div><div class="step-text">坚持系统思维，就是要把事物放在普遍联系的系统中来把握，在动态过程中把握事物，力求获得问题的最优解。</div></div>
       <div class="pr-title">三、创新思维能力</div>
-    <div class="step"><div class="step-tag">第①点</div><div class="step-text"><span class="mask">创新思维是对常规思维的突破，意味着不墨守成规，在求新、求变中创造性地提出问题和解决问题。</span></div></div>
+    <div class="step"><div class="step-tag">第①点</div><div class="step-text">创新思维是对常规思维的突破，意味着不墨守成规，在求新、求变中创造性地提出问题和解决问题。</div></div>
     </div>
   </div>
   </section>
@@ -2305,10 +2303,10 @@ document.addEventListener('click', function(e){
         <div class="q-line q-range">适用范围：题干或材料中，如果在说明联想、信念、意志、想象、精神的作用，可用此原理。</div>
       </div>
       <div class="pr-title">原理内容</div>
-    <div class="step"><div class="step-tag">第一步 · 抛出考点</div><div class="step-text"><span class="mask">在认识的辩证运动中，我们既要注重理性因素的作用，同时也不可忽视非理性因素的重要作用。</span></div></div>
-    <div class="step"><div class="step-tag">第二步 · 解释考点</div><div class="step-text"><span class="mask">非理性因素主要是指认识主体的情感和意志。非理性因素对于人的认识能力和认识活动具有激活、驱动和控制作用。</span></div></div>
+    <div class="step"><div class="step-tag">第一步 · 抛出考点</div><div class="step-text">在认识的辩证运动中，我们既要注重理性因素的作用，同时也不可忽视非理性因素的重要作用。</div></div>
+    <div class="step"><div class="step-tag">第二步 · 解释考点</div><div class="step-text">非理性因素主要是指认识主体的情感和意志。非理性因素对于人的认识能力和认识活动具有激活、驱动和控制作用。</div></div>
     <div class="step"><div class="step-tag">第三步 · 阐明关系</div><div class="step-text">无</div></div>
-    <div class="step"><div class="step-tag">第四步 · 方法论</div><div class="step-text"><span class="mask">要求我们在实践活动中，必须重视非理性因素的作用。</span></div></div>
+    <div class="step"><div class="step-tag">第四步 · 方法论</div><div class="step-text">要求我们在实践活动中，必须重视非理性因素的作用。</div></div>
     <div class="step"><div class="step-tag">第五步 · 结合材料</div><div class="step-text">无</div></div>
     </div>
   </div>
@@ -2322,16 +2320,16 @@ document.addEventListener('click', function(e){
       </div>
       <div class="pr-title">本题共 2 个原理（★为本条目对应部分）</div>
       <div class="pr-title">★原理一：实践与认识的辩证关系</div>
-    <div class="step"><div class="step-tag">第一步 · 抛出考点</div><div class="step-text"><span class="mask">实践与认识是辩证统一的关系。</span></div></div>
-    <div class="step"><div class="step-tag">第二步 · 解释考点</div><div class="step-text"><span class="mask">实践是人类能动地改造世界的社会性的物质活动。认识的本质是主体在实践的基础上对客体的能动反映。</span></div></div>
-    <div class="step"><div class="step-tag">第三步 · 阐明关系</div><div class="step-text"><span class="mask">一方面，实践决定认识，实践是认识的来源、认识发展的动力、认识的目的、检验认识真理性的唯一标准。另一方面，认识对实践具有能动反作用，正确认识能推动实践的发展，错误认识会阻碍实践的发展。实践与认识的辩证运动，是实践、认识、再实践、再认识，循环往复无限发展的过程。</span></div></div>
+    <div class="step"><div class="step-tag">第一步 · 抛出考点</div><div class="step-text">实践与认识是辩证统一的关系。</div></div>
+    <div class="step"><div class="step-tag">第二步 · 解释考点</div><div class="step-text">实践是人类能动地改造世界的社会性的物质活动。认识的本质是主体在实践的基础上对客体的能动反映。</div></div>
+    <div class="step"><div class="step-tag">第三步 · 阐明关系</div><div class="step-text">一方面，实践决定认识，实践是认识的来源、认识发展的动力、认识的目的、检验认识真理性的唯一标准。另一方面，认识对实践具有能动反作用，正确认识能推动实践的发展，错误认识会阻碍实践的发展。实践与认识的辩证运动，是实践、认识、再实践、再认识，循环往复无限发展的过程。</div></div>
     <div class="step"><div class="step-tag">第四步 · 方法论</div><div class="step-text">无</div></div>
     <div class="step"><div class="step-tag">第五步 · 结合材料</div><div class="step-text">略</div></div>
       <div class="pr-title">原理二：实践创新与理论创新</div>
-    <div class="step"><div class="step-tag">第一步 · 抛出考点</div><div class="step-text"><span class="mask">人类认识世界改造世界的过程，是一个包含创新的发展过程，创新主要包括实践创新和理论创新两个方面。</span></div></div>
+    <div class="step"><div class="step-tag">第一步 · 抛出考点</div><div class="step-text">人类认识世界改造世界的过程，是一个包含创新的发展过程，创新主要包括实践创新和理论创新两个方面。</div></div>
     <div class="step"><div class="step-tag">第二步 · 解释考点</div><div class="step-text">无</div></div>
-    <div class="step"><div class="step-tag">第三步 · 阐明关系</div><div class="step-text"><span class="mask">一方面实践创新为理论创新提供不竭动力，另一方面理论创新为实践创新提供了科学的行动指南。</span></div></div>
-    <div class="step"><div class="step-tag">第四步 · 方法论</div><div class="step-text"><span class="mask">我们要努力实现实践创新与理论创新的良性互动。</span></div></div>
+    <div class="step"><div class="step-tag">第三步 · 阐明关系</div><div class="step-text">一方面实践创新为理论创新提供不竭动力，另一方面理论创新为实践创新提供了科学的行动指南。</div></div>
+    <div class="step"><div class="step-tag">第四步 · 方法论</div><div class="step-text">我们要努力实现实践创新与理论创新的良性互动。</div></div>
     <div class="step"><div class="step-tag">第五步 · 结合材料</div><div class="step-text">略</div></div>
     </div>
   </div>
@@ -2345,14 +2343,14 @@ document.addEventListener('click', function(e){
       </div>
       <div class="pr-title">本题共 2 个原理（★为本条目对应部分）</div>
       <div class="pr-title">原理一：科学技术对人类社会发展的作用</div>
-    <div class="step"><div class="step-tag">第一步 · 抛出考点</div><div class="step-text"><span class="mask">科学技术是推动社会文明进步的重要力量。但是，科学技术的发展是一把“双刃剑”。</span></div></div>
-    <div class="step"><div class="step-tag">第二步 · 解释考点</div><div class="step-text"><span class="mask">科学技术在促进经济和社会发展造福于人类的同时，也可能在一定条件下对人类的生存和发展带来消极后果。科学技术的作用会受到主客观条件的制约。</span></div></div>
+    <div class="step"><div class="step-tag">第一步 · 抛出考点</div><div class="step-text">科学技术是推动社会文明进步的重要力量。但是，科学技术的发展是一把“双刃剑”。</div></div>
+    <div class="step"><div class="step-tag">第二步 · 解释考点</div><div class="step-text">科学技术在促进经济和社会发展造福于人类的同时，也可能在一定条件下对人类的生存和发展带来消极后果。科学技术的作用会受到主客观条件的制约。</div></div>
     <div class="step"><div class="step-tag">第三步 · 阐明关系</div><div class="step-text">无</div></div>
-    <div class="step"><div class="step-tag">第四步 · 方法论</div><div class="step-text"><span class="mask">我们必须要用合理的社会制度保障科学技术的正确运用，使科学技术为人类造福。</span></div></div>
+    <div class="step"><div class="step-tag">第四步 · 方法论</div><div class="step-text">我们必须要用合理的社会制度保障科学技术的正确运用，使科学技术为人类造福。</div></div>
       <div class="pr-title">★原理二：实践的真理尺度与价值尺度</div>
-    <div class="step"><div class="step-tag">第一步 · 抛出考点</div><div class="step-text"><span class="mask">任何成功的实践都是真理尺度和价值尺度的统一。</span></div></div>
-    <div class="step"><div class="step-tag">第二步 · 解释考点</div><div class="step-text"><span class="mask">实践的真理尺度是指实践中人们必须遵循真理的指导。实践的价值尺度是指在实践中人们按照自己的尺度和需要去认识世界和改造世界。</span></div></div>
-    <div class="step"><div class="step-tag">第三步 · 阐明关系</div><div class="step-text"><span class="mask">实践的真理尺度和价值尺度是辩证统一的关系。一方面，价值尺度必须以真理为前提。另一方面，人类自身需要的内在尺度，推动着人们不断发现新的真理。</span></div></div>
+    <div class="step"><div class="step-tag">第一步 · 抛出考点</div><div class="step-text">任何成功的实践都是真理尺度和价值尺度的统一。</div></div>
+    <div class="step"><div class="step-tag">第二步 · 解释考点</div><div class="step-text">实践的真理尺度是指实践中人们必须遵循真理的指导。实践的价值尺度是指在实践中人们按照自己的尺度和需要去认识世界和改造世界。</div></div>
+    <div class="step"><div class="step-tag">第三步 · 阐明关系</div><div class="step-text">实践的真理尺度和价值尺度是辩证统一的关系。一方面，价值尺度必须以真理为前提。另一方面，人类自身需要的内在尺度，推动着人们不断发现新的真理。</div></div>
     <div class="step"><div class="step-tag">第四步 · 方法论</div><div class="step-text">无</div></div>
     <div class="step"><div class="step-tag">第五步 · 结合材料</div><div class="step-text">略</div></div>
     </div>
@@ -2367,16 +2365,16 @@ document.addEventListener('click', function(e){
       </div>
       <div class="pr-title">本题共 2 个原理（★为本条目对应部分）</div>
       <div class="pr-title">原理一：实践与认识的辩证关系</div>
-    <div class="step"><div class="step-tag">第一步 · 抛出考点</div><div class="step-text"><span class="mask">实践与认识是辩证统一的关系。</span></div></div>
-    <div class="step"><div class="step-tag">第二步 · 解释考点</div><div class="step-text"><span class="mask">实践是人类能动地改造世界的社会性的物质活动。认识的本质是主体在实践的基础上对客体的能动反映。</span></div></div>
-    <div class="step"><div class="step-tag">第三步 · 阐明关系</div><div class="step-text"><span class="mask">一方面，实践决定认识，实践是认识的来源、认识发展的动力、认识的目的、检验认识真理性的唯一标准。另一方面，认识对实践具有能动反作用，正确认识能推动实践的发展，错误认识会阻碍实践的发展。实践与认识的辩证运动，是实践、认识、再实践、再认识，循环往复无限发展的过程。</span></div></div>
+    <div class="step"><div class="step-tag">第一步 · 抛出考点</div><div class="step-text">实践与认识是辩证统一的关系。</div></div>
+    <div class="step"><div class="step-tag">第二步 · 解释考点</div><div class="step-text">实践是人类能动地改造世界的社会性的物质活动。认识的本质是主体在实践的基础上对客体的能动反映。</div></div>
+    <div class="step"><div class="step-tag">第三步 · 阐明关系</div><div class="step-text">一方面，实践决定认识，实践是认识的来源、认识发展的动力、认识的目的、检验认识真理性的唯一标准。另一方面，认识对实践具有能动反作用，正确认识能推动实践的发展，错误认识会阻碍实践的发展。实践与认识的辩证运动，是实践、认识、再实践、再认识，循环往复无限发展的过程。</div></div>
     <div class="step"><div class="step-tag">第四步 · 方法论</div><div class="step-text">无</div></div>
     <div class="step"><div class="step-tag">第五步 · 结合材料</div><div class="step-text">略</div></div>
       <div class="pr-title">★原理二：实践创新与理论创新</div>
-    <div class="step"><div class="step-tag">第一步 · 抛出考点</div><div class="step-text"><span class="mask">人类认识世界改造世界的过程，是一个包含创新的发展过程，创新主要包括实践创新和理论创新两个方面。</span></div></div>
+    <div class="step"><div class="step-tag">第一步 · 抛出考点</div><div class="step-text">人类认识世界改造世界的过程，是一个包含创新的发展过程，创新主要包括实践创新和理论创新两个方面。</div></div>
     <div class="step"><div class="step-tag">第二步 · 解释考点</div><div class="step-text">无</div></div>
-    <div class="step"><div class="step-tag">第三步 · 阐明关系</div><div class="step-text"><span class="mask">一方面实践创新为理论创新提供不竭动力，另一方面理论创新为实践创新提供了科学的行动指南。</span></div></div>
-    <div class="step"><div class="step-tag">第四步 · 方法论</div><div class="step-text"><span class="mask">我们要努力实现实践创新与理论创新的良性互动。</span></div></div>
+    <div class="step"><div class="step-tag">第三步 · 阐明关系</div><div class="step-text">一方面实践创新为理论创新提供不竭动力，另一方面理论创新为实践创新提供了科学的行动指南。</div></div>
+    <div class="step"><div class="step-tag">第四步 · 方法论</div><div class="step-text">我们要努力实现实践创新与理论创新的良性互动。</div></div>
     <div class="step"><div class="step-tag">第五步 · 结合材料</div><div class="step-text">略</div></div>
     </div>
   </div>
@@ -2393,14 +2391,14 @@ document.addEventListener('click', function(e){
       </div>
       <div class="pr-title">本题共 2 个原理（★为本条目对应部分）</div>
       <div class="pr-title">★原理一：科学技术对人类社会发展的作用</div>
-    <div class="step"><div class="step-tag">第一步 · 抛出考点</div><div class="step-text"><span class="mask">科学技术是推动社会文明进步的重要力量。但是，科学技术的发展是一把“双刃剑”。</span></div></div>
-    <div class="step"><div class="step-tag">第二步 · 解释考点</div><div class="step-text"><span class="mask">科学技术在促进经济和社会发展造福于人类的同时，也可能在一定条件下对人类的生存和发展带来消极后果。科学技术的作用会受到主客观条件的制约。</span></div></div>
+    <div class="step"><div class="step-tag">第一步 · 抛出考点</div><div class="step-text">科学技术是推动社会文明进步的重要力量。但是，科学技术的发展是一把“双刃剑”。</div></div>
+    <div class="step"><div class="step-tag">第二步 · 解释考点</div><div class="step-text">科学技术在促进经济和社会发展造福于人类的同时，也可能在一定条件下对人类的生存和发展带来消极后果。科学技术的作用会受到主客观条件的制约。</div></div>
     <div class="step"><div class="step-tag">第三步 · 阐明关系</div><div class="step-text">无</div></div>
-    <div class="step"><div class="step-tag">第四步 · 方法论</div><div class="step-text"><span class="mask">我们必须要用合理的社会制度保障科学技术的正确运用，使科学技术为人类造福。</span></div></div>
+    <div class="step"><div class="step-tag">第四步 · 方法论</div><div class="step-text">我们必须要用合理的社会制度保障科学技术的正确运用，使科学技术为人类造福。</div></div>
       <div class="pr-title">原理二：实践的真理尺度与价值尺度</div>
-    <div class="step"><div class="step-tag">第一步 · 抛出考点</div><div class="step-text"><span class="mask">任何成功的实践都是真理尺度和价值尺度的统一。</span></div></div>
-    <div class="step"><div class="step-tag">第二步 · 解释考点</div><div class="step-text"><span class="mask">实践的真理尺度是指实践中人们必须遵循真理的指导。实践的价值尺度是指在实践中人们按照自己的尺度和需要去认识世界和改造世界。</span></div></div>
-    <div class="step"><div class="step-tag">第三步 · 阐明关系</div><div class="step-text"><span class="mask">实践的真理尺度和价值尺度是辩证统一的关系。一方面，价值尺度必须以真理为前提。另一方面，人类自身需要的内在尺度，推动着人们不断发现新的真理。</span></div></div>
+    <div class="step"><div class="step-tag">第一步 · 抛出考点</div><div class="step-text">任何成功的实践都是真理尺度和价值尺度的统一。</div></div>
+    <div class="step"><div class="step-tag">第二步 · 解释考点</div><div class="step-text">实践的真理尺度是指实践中人们必须遵循真理的指导。实践的价值尺度是指在实践中人们按照自己的尺度和需要去认识世界和改造世界。</div></div>
+    <div class="step"><div class="step-tag">第三步 · 阐明关系</div><div class="step-text">实践的真理尺度和价值尺度是辩证统一的关系。一方面，价值尺度必须以真理为前提。另一方面，人类自身需要的内在尺度，推动着人们不断发现新的真理。</div></div>
     <div class="step"><div class="step-tag">第四步 · 方法论</div><div class="step-text">无</div></div>
     <div class="step"><div class="step-tag">第五步 · 结合材料</div><div class="step-text">略</div></div>
     </div>
@@ -2415,14 +2413,14 @@ document.addEventListener('click', function(e){
       </div>
       <div class="pr-title">本题共 2 个原理（★为本条目对应部分）</div>
       <div class="pr-title">原理一：系统思维能力</div>
-    <div class="step"><div class="step-tag">第①点</div><div class="step-text"><span class="mask">万事万物是相互联系、相互依存的，只有用普遍联系的、全面系统的、发展变化的观点观察事物，才能把握事物发展规律。</span></div></div>
-    <div class="step"><div class="step-tag">第②点</div><div class="step-text"><span class="mask">坚持系统思维，就是要把事物放在普遍联系的系统中来把握，在动态过程中把握事物，力求获得问题的最优解。</span></div></div>
+    <div class="step"><div class="step-tag">第①点</div><div class="step-text">万事万物是相互联系、相互依存的，只有用普遍联系的、全面系统的、发展变化的观点观察事物，才能把握事物发展规律。</div></div>
+    <div class="step"><div class="step-tag">第②点</div><div class="step-text">坚持系统思维，就是要把事物放在普遍联系的系统中来把握，在动态过程中把握事物，力求获得问题的最优解。</div></div>
       <div class="pr-title">★原理二：人民群众在社会历史发展中的作用</div>
-    <div class="step"><div class="step-tag">第一步 · 抛出考点</div><div class="step-text"><span class="mask">在社会历史发展过程中，人民群众起着决定性的作用。</span></div></div>
-    <div class="step"><div class="step-tag">第二步 · 解释考点</div><div class="step-text"><span class="mask">人民群众是社会物质财富的创造者、社会精神财富的创造者、社会变革的决定力量。</span></div></div>
+    <div class="step"><div class="step-tag">第一步 · 抛出考点</div><div class="step-text">在社会历史发展过程中，人民群众起着决定性的作用。</div></div>
+    <div class="step"><div class="step-tag">第二步 · 解释考点</div><div class="step-text">人民群众是社会物质财富的创造者、社会精神财富的创造者、社会变革的决定力量。</div></div>
     <div class="step"><div class="step-tag">第三步 · 阐明关系</div><div class="step-text">无</div></div>
-    <div class="step"><div class="step-tag">第四步 · 方法论</div><div class="step-text"><span class="mask">我们必须贯彻群众路线，虚心向人民群众学习，尊重群众首创精神。</span></div></div>
-    <div class="step"><div class="step-tag">第五步 · 结合材料</div><div class="step-text"><span class="mask">“尊重群众首创精神”体现了这一原理的要求。</span></div></div>
+    <div class="step"><div class="step-tag">第四步 · 方法论</div><div class="step-text">我们必须贯彻群众路线，虚心向人民群众学习，尊重群众首创精神。</div></div>
+    <div class="step"><div class="step-tag">第五步 · 结合材料</div><div class="step-text">“尊重群众首创精神”体现了这一原理的要求。</div></div>
     </div>
   </div>
   </section>
@@ -2433,7 +2431,7 @@ document.addEventListener('click', function(e){
 </div>
 <div class="footer">
   依据《27考研肖四 · 马原分析题大牙精讲背诵版》整理<br>
-  灰条点一下显示答案；点卡片名展开收起
+  点卡片名展开收起
 </div>
 
 <script>
@@ -2456,17 +2454,6 @@ document.addEventListener('click', function(e){
   var ca = document.getElementById('x4CollapseAll');
   if(ea) ea.addEventListener('click', function(){ wrap.querySelectorAll('.x4').forEach(function(el){ el.classList.add('open'); }); });
   if(ca) ca.addEventListener('click', function(){ wrap.querySelectorAll('.x4').forEach(function(el){ el.classList.remove('open'); }); });
-  // 独立遮挡开关
-  var mt = document.getElementById('x4MaskToggle');
-  if(mt){
-    mt.addEventListener('click', function(){
-      var on = mt.textContent.indexOf('开') >= 0;
-      wrap.querySelectorAll('.mask').forEach(function(el){
-        if(on){ el.classList.remove('show'); } else { el.classList.add('show'); }
-      });
-      mt.textContent = on ? '👁 遮挡：关' : '👁 遮挡：开';
-    });
-  }
 })();
 </script>
 </div><!-- /.wrap xiao4 -->
