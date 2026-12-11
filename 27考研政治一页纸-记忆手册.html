@@ -278,12 +278,22 @@ li{margin:3px 0;}
 .step{margin:8px 0;}
 .step-tag{font-size:12px; font-weight:700; color:var(--orange); margin-bottom:3px;}
 .step-text{font-size:14px; line-height:1.7;}
+
+/* ============ 画画白板 ============ */
+.draw-toolbar{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:8px 0;}
+.draw-toolbar button{background:var(--card); border:1px solid var(--line); border-radius:8px;
+  padding:6px 12px; font-size:13px; cursor:pointer; user-select:none;}
+.draw-toolbar button.on{background:var(--blue); color:#fff; border-color:var(--blue);}
+.draw-toolbar input[type=color]{width:34px; height:34px; border:none; padding:0; background:none; cursor:pointer;}
+.draw-toolbar input[type=range]{width:110px;}
+#drawCanvas{display:block; width:100%; border:1px solid var(--line); border-radius:12px;
+  background:#fff; touch-action:none; cursor:crosshair;}
 </style>
 </head>
 <body>
 <div class="topbar">
   <div>
-    <div class="title">27考研政治一页纸 · 记忆手册 <span style="font-size:12px;color:var(--red);font-weight:700;">v0.2.10</span></div>
+    <div class="title">27考研政治一页纸 · 记忆手册 <span style="font-size:12px;color:var(--red);font-weight:700;">v0.2.11</span></div>
     <div class="sub">选择题考点｜口诀全保留｜重点可自测 · 原书主编 澄潇宇</div>
   </div>
   <div class="filter" id="filters">
@@ -310,6 +320,7 @@ li{margin:3px 0;}
   <button class="tab" data-view="choice" onclick="switchView('choice')">📝 遴选题</button>
   <button class="tab tj" data-view="judge" onclick="switchView('judge')">⚖️ 判断题</button>
   <button class="tab" data-view="xiao4" onclick="switchView('xiao4')">🎯 肖四</button>
+  <button class="tab" data-view="draw" onclick="switchView('draw')">🎨 画画</button>
 </div>
 
 <div class="wrap" id="viewKnow">
@@ -2458,6 +2469,23 @@ document.addEventListener('click', function(e){
 })();
 </script>
 </div><!-- /.wrap xiao4 -->
+<div class="wrap" id="viewDraw" style="display:none;">
+  <div class="sec-head" style="margin-bottom:6px;">
+    <span class="sec-tag" style="background:#2e8b57;">白板</span>
+    <h2>🎨 画画 / 草稿</h2>
+  </div>
+  <div class="draw-toolbar" id="drawToolbar">
+    <button class="on" data-tool="pen">✏️ 画笔</button>
+    <button data-tool="eraser">🧽 橡皮</button>
+    <input type="color" id="drawColor" value="#0070c0" title="颜色">
+    <input type="range" id="drawSize" min="1" max="30" value="3" title="粗细">
+    <button id="drawUndo">↩️ 撤销</button>
+    <button id="drawClear">🗑️ 清空</button>
+    <button id="drawSave">💾 保存</button>
+  </div>
+  <canvas id="drawCanvas"></canvas>
+  <div class="footer">笔迹只保存在本地，不联网；换设备或清浏览器数据会丢失</div>
+</div>
 <div id="viewQuiz" style="display:none;">
 <!-- ============ 刷题模块 ============ -->
 <div id="quizApp">
@@ -2922,24 +2950,35 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
     var know = document.getElementById('viewKnow');
     var quiz = document.getElementById('viewQuiz');
     var xiao4 = document.getElementById('viewXiao4');
+    var draw = document.getElementById('viewDraw');
     var filters = document.getElementById('filters');
     var mtoggle = document.getElementById('maskToggle');
     if(v==='know'){
       know.style.display='';
       quiz.style.display='none';
       if(xiao4) xiao4.style.display='none';
+      if(draw) draw.style.display='none';
       if(filters) filters.style.display='';
       if(mtoggle) mtoggle.style.display='';
     } else if(v==='xiao4'){
       know.style.display='none';
       quiz.style.display='none';
       if(xiao4) xiao4.style.display='';
+      if(draw) draw.style.display='none';
       if(filters) filters.style.display='none';
       if(mtoggle) mtoggle.style.display='';
+    } else if(v==='draw'){
+      know.style.display='none';
+      quiz.style.display='none';
+      if(xiao4) xiao4.style.display='none';
+      if(draw){ draw.style.display=''; resizeCanvas(); }
+      if(filters) filters.style.display='none';
+      if(mtoggle) mtoggle.style.display='none';
     } else {
       know.style.display='none';
       quiz.style.display='';
       if(xiao4) xiao4.style.display='none';
+      if(draw) draw.style.display='none';
       if(filters) filters.style.display='none';
       if(mtoggle) mtoggle.style.display='none';
       mode = (v==='judge') ? 'judge' : 'choice';
@@ -3096,6 +3135,96 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
 })();
 </script>
 <script>
+<script>
+// ============ 画画白板 ============
+(function(){
+  var canvas = document.getElementById('drawCanvas');
+  if(!canvas) return;
+  var ctx = canvas.getContext('2d');
+  var tool = 'pen', color = '#0070c0', size = 3;
+  var drawing = false, last = null;
+  var history = [];
+
+  function resizeCanvas(){
+    var wrap = document.getElementById('viewDraw');
+    if(!wrap) return;
+    var w = wrap.clientWidth - 2;
+    var h = Math.round(window.innerHeight * 0.6);
+    if(canvas.width !== w || canvas.height !== h){
+      var old = canvas.toDataURL();
+      canvas.width = w; canvas.height = h;
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      if(old && history.length===0 && !canvas.dataset.empty){
+        var img = new Image();
+        img.onload = function(){ ctx.drawImage(img, 0, 0); };
+        img.src = old;
+      }
+    }
+  }
+  function pushHist(){
+    history.push(canvas.toDataURL());
+    if(history.length > 30) history.shift();
+  }
+  function getPos(e){
+    var r = canvas.getBoundingClientRect();
+    var t = (e.touches && e.touches[0]) ? e.touches[0] : e;
+    return { x: t.clientX - r.left, y: t.clientY - r.top };
+  }
+  function down(e){
+    drawing = true; last = getPos(e);
+    pushHist();
+    e.preventDefault();
+  }
+  function move(e){
+    if(!drawing) return;
+    var p = getPos(e);
+    ctx.strokeStyle = (tool==='eraser') ? '#ffffff' : color;
+    ctx.lineWidth = (tool==='eraser') ? size*4 : size;
+    ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke();
+    last = p;
+    e.preventDefault();
+  }
+  function up(){ drawing = false; last = null; }
+  canvas.addEventListener('mousedown', down);
+  canvas.addEventListener('mousemove', move);
+  window.addEventListener('mouseup', up);
+  canvas.addEventListener('touchstart', down, {passive:false});
+  canvas.addEventListener('touchmove', move, {passive:false});
+  canvas.addEventListener('touchend', up);
+
+  var tb = document.getElementById('drawToolbar');
+  tb.addEventListener('click', function(e){
+    var b = e.target.closest('[data-tool]');
+    if(b){
+      tool = b.getAttribute('data-tool');
+      tb.querySelectorAll('[data-tool]').forEach(function(x){ x.classList.toggle('on', x===b); });
+    }
+  });
+  document.getElementById('drawColor').addEventListener('input', function(){ color = this.value; });
+  document.getElementById('drawSize').addEventListener('input', function(){ size = +this.value; });
+  document.getElementById('drawClear').addEventListener('click', function(){
+    pushHist();
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    canvas.dataset.empty = '1';
+  });
+  document.getElementById('drawUndo').addEventListener('click', function(){
+    var prev = history.pop();
+    if(!prev) return;
+    var img = new Image();
+    img.onload = function(){ ctx.clearRect(0,0,canvas.width,canvas.height); ctx.drawImage(img,0,0); };
+    img.src = prev;
+  });
+  document.getElementById('drawSave').addEventListener('click', function(){
+    var a = document.createElement('a');
+    a.href = canvas.toDataURL('image/png');
+    a.download = '政治笔记-' + new Date().toISOString().slice(0,10) + '.png';
+    a.click();
+  });
+
+  window.addEventListener('resize', resizeCanvas);
+  resizeCanvas();
+})();
+</script>
 // 注册 Service Worker（PWA 离线缓存）
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function(){
