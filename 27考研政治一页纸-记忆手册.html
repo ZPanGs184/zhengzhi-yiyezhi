@@ -282,29 +282,31 @@ li{margin:3px 0;}
 
 
 /* ============ 知识点圈划 ============ */
-.hlbtn{border:1px solid #e6a700; background:#fff3c4; border-radius:999px;
-  padding:4px 14px; font-size:13px; cursor:pointer; color:#7a5200; font-weight:700;}
+.hlbtn{position:fixed; right:14px; bottom:16px; z-index:1001;
+  border:1px solid #e6a700; background:#fff3c4; border-radius:999px;
+  padding:10px 14px; font-size:13px; cursor:pointer; color:#7a5200; font-weight:700;
+  box-shadow:0 2px 10px rgba(0,0,0,.18);}
 .hlbtn.on{background:#ffe08a; border-color:#e6a700; color:#5c3d00;}
-.hlbtn.clear{color:#a35c00; background:#fdf1e3; border-color:#d96c1a;}
-.drawbar{display:none; gap:6px; flex-wrap:wrap; align-items:center; margin:8px 0 4px;
-  padding:6px 10px; background:var(--card); border:1px solid var(--line); border-radius:10px;}
-.drawbar.show{display:flex;}
+.drawbar{position:fixed; left:50%; transform:translateX(-50%); bottom:56px; z-index:1001;
+  display:none; gap:6px; align-items:center; max-width:calc(100vw - 20px);
+  padding:6px 10px; background:var(--card); border:1px solid var(--line);
+  border-radius:12px; box-shadow:0 2px 12px rgba(0,0,0,.18);}
+.drawbar.show{display:flex; flex-wrap:wrap; justify-content:center;}
 .drawbar button{border:1px solid var(--line); background:var(--card2); border-radius:7px;
   padding:5px 10px; font-size:13px; cursor:pointer; color:var(--ink);}
 .drawbar button.on{background:var(--blue); color:#fff; border-color:var(--blue);}
 .drawbar input[type=color]{width:30px; height:30px; border:none; padding:0; background:none; cursor:pointer;}
-.drawbar input[type=range]{width:90px;}
+.drawbar input[type=range]{width:70px;}
 .draw-wrap{position:relative;}
-#drawCanvas{position:fixed; left:0; top:0; z-index:1000; pointer-events:none;
+#drawCanvas{position:absolute; left:0; top:0; z-index:20; pointer-events:none;
   touch-action:none; cursor:crosshair;}
 #drawCanvas.active{pointer-events:auto;}
-html.no-scroll{overflow:hidden;}
 </style>
 </head>
 <body>
 <div class="topbar">
   <div>
-    <div class="title">27考研政治一页纸 · 记忆手册 <span style="font-size:12px;color:var(--red);font-weight:700;">v0.3.10</span></div>
+    <div class="title">27考研政治一页纸 · 记忆手册 <span style="font-size:12px;color:var(--red);font-weight:700;">v0.3.11</span></div>
     <div class="sub">选择题考点｜口诀全保留｜重点可自测 · 原书主编 澄潇宇</div>
   </div>
   <div class="filter" id="filters">
@@ -3160,7 +3162,7 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
   // 创建画布
   var canvas = document.createElement('canvas');
   canvas.id = 'drawCanvas';
-  document.body.appendChild(canvas);
+  wrap.appendChild(canvas);
   var ctx = canvas.getContext('2d');
 
   var on = false;
@@ -3173,21 +3175,23 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
   var history = [];
 
   function resize(){
-    var w = window.innerWidth;
-    var hh = window.innerHeight;
+    var w = wrap.clientWidth;
+    var hh = wrap.scrollHeight;
     var dpr = window.devicePixelRatio || 1;
-    if(canvas.width !== Math.round(w*dpr) || canvas.height !== Math.round(hh*dpr)){
-      var old = canvas.toDataURL();
-      canvas.width = Math.round(w*dpr); canvas.height = Math.round(hh*dpr);
-      canvas.style.width = w + 'px'; canvas.style.height = hh + 'px';
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-      ctx.lineWidth = size;
-      if(old && !canvas.dataset.cleared){
-        var img = new Image();
-        img.onload = function(){ ctx.drawImage(img, 0, 0, w, hh); };
-        img.src = old;
-      }
+    var cw = Math.round(w*dpr), ch = Math.round(hh*dpr);
+    if(canvas.width === cw && canvas.height === ch) return;
+    var old = canvas.toDataURL();
+    var oldCssW = parseFloat(canvas.style.width) || w;
+    var oldCssH = parseFloat(canvas.style.height) || hh;
+    canvas.width = cw; canvas.height = ch;
+    canvas.style.width = w + 'px'; canvas.style.height = hh + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.lineWidth = size;
+    if(old && !canvas.dataset.cleared){
+      var img = new Image();
+      img.onload = function(){ ctx.clearRect(0,0,w,hh); ctx.drawImage(img, 0, 0, oldCssW, oldCssH); };
+      img.src = old;
     }
   }
   function pushHist(){
@@ -3205,6 +3209,7 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
       drawing = false; last = null; scrolling = true;
       return;
     }
+    resize();
     drawing = true; last = pos(e);
     pushHist();
     e.preventDefault();
