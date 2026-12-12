@@ -251,7 +251,8 @@ li{margin:3px 0;}
   .q-stem{font-size:15px;}
 }
 
-.tabbar{position:sticky; top:0; z-index:49; background:var(--topbar); border-bottom:1px solid var(--line); display:flex; gap:6px; padding:8px 14px;}
+.tabbar{position:sticky; top:0; z-index:49; background:var(--topbar); border-bottom:1px solid var(--line); display:flex; gap:6px; padding:8px 14px; flex-wrap:wrap;}
+.tabbar .hlbtn{flex:0 0 auto; padding:9px 12px;}
 .tabbar .tab{flex:1; border:1px solid var(--line); background:var(--card2); border-radius:8px; padding:9px 0; font-size:14px; font-weight:700; cursor:pointer; color:var(--sub); text-align:center;}
 .tabbar .tab.on{background:var(--red); color:#fff; border-color:var(--red);}
 .tabbar .tab.tj.on{background:#7a6fa0; border-color:#7a6fa0;}
@@ -291,7 +292,7 @@ li{margin:3px 0;}
 <body>
 <div class="topbar">
   <div>
-    <div class="title">27考研政治一页纸 · 记忆手册 <span style="font-size:12px;color:var(--red);font-weight:700;">v0.2.12</span></div>
+    <div class="title">27考研政治一页纸 · 记忆手册 <span style="font-size:12px;color:var(--red);font-weight:700;">v0.2.13</span></div>
     <div class="sub">选择题考点｜口诀全保留｜重点可自测 · 原书主编 澄潇宇</div>
   </div>
   <div class="filter" id="filters">
@@ -304,8 +305,6 @@ li{margin:3px 0;}
     <button class="chip" data-f="sz">时政</button>
     <button class="chip" data-f="mb">墓碑词</button>
   </div>
-  <button class="hlbtn" id="hlToggle" title="开启后点知识点文字划重点，再点取消">🖍️ 划重点</button>
-  <button class="hlbtn clear" id="hlClear" title="清除全部划记">🧹 清划记</button>
   <button class="mtoggle" id="maskToggle" title="一键显示/隐藏所有遮挡答案，不影响当前分类">👁 遮挡：开</button>
   <button class="themebtn" id="themeBtn" title="切换配色（原色 / 护眼纸 / 夜间）">🌞 原色</button>
   <div class="searchbox-wrap">
@@ -320,6 +319,8 @@ li{margin:3px 0;}
   <button class="tab" data-view="choice" onclick="switchView('choice')">📝 遴选题</button>
   <button class="tab tj" data-view="judge" onclick="switchView('judge')">⚖️ 判断题</button>
   <button class="tab" data-view="xiao4" onclick="switchView('xiao4')">🎯 肖四</button>
+  <button class="hlbtn" id="hlToggle" title="开启后点知识点文字划重点，再点取消">🖍️ 划重点</button>
+  <button class="hlbtn clear" id="hlClear" title="清除全部划记">🧹</button>
 </div>
 
 <div class="wrap" id="viewKnow">
@@ -2946,7 +2947,7 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
       if(xiao4) xiao4.style.display='';
       if(filters) filters.style.display='none';
       if(mtoggle) mtoggle.style.display='';
-
+    } else {
       know.style.display='none';
       quiz.style.display='';
       if(xiao4) xiao4.style.display='none';
@@ -3170,8 +3171,14 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
     if(!mkOn) return;
     var t = e.target;
     if(!t || !know.contains(t)) return;
-    var el = t.closest ? t.closest(SEL) : null;
-    if(!el || !know.contains(el)) return;
+    var el = t;
+    while(el && el !== know){
+      if(el.tagName === 'LI') break;
+      if(el.tagName === 'P' && el.parentNode && el.parentNode.classList && el.parentNode.classList.contains('k-body')) break;
+      if(el.classList && (el.classList.contains('mn') || el.classList.contains('bx') || el.classList.contains('sub-t'))) break;
+      el = el.parentNode;
+    }
+    if(!el || el === know) return;
     e.stopPropagation();
     e.preventDefault();
     toggle(el);
