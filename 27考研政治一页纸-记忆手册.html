@@ -295,15 +295,16 @@ li{margin:3px 0;}
 .drawbar input[type=color]{width:30px; height:30px; border:none; padding:0; background:none; cursor:pointer;}
 .drawbar input[type=range]{width:90px;}
 .draw-wrap{position:relative;}
-#drawCanvas{position:absolute; left:0; top:0; z-index:20; pointer-events:none;
+#drawCanvas{position:fixed; left:0; top:0; z-index:1000; pointer-events:none;
   touch-action:none; cursor:crosshair;}
 #drawCanvas.active{pointer-events:auto;}
+html.no-scroll{overflow:hidden;}
 </style>
 </head>
 <body>
 <div class="topbar">
   <div>
-    <div class="title">27考研政治一页纸 · 记忆手册 <span style="font-size:12px;color:var(--red);font-weight:700;">v0.3.8</span></div>
+    <div class="title">27考研政治一页纸 · 记忆手册 <span style="font-size:12px;color:var(--red);font-weight:700;">v0.3.9</span></div>
     <div class="sub">选择题考点｜口诀全保留｜重点可自测 · 原书主编 澄潇宇</div>
   </div>
   <div class="filter" id="filters">
@@ -3159,7 +3160,7 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
   // 创建画布
   var canvas = document.createElement('canvas');
   canvas.id = 'drawCanvas';
-  wrap.appendChild(canvas);
+  document.body.appendChild(canvas);
   var ctx = canvas.getContext('2d');
 
   var on = false;
@@ -3171,16 +3172,19 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
   var history = [];
 
   function resize(){
-    var w = wrap.clientWidth;
-    var hh = wrap.scrollHeight;
-    if(canvas.width !== w || canvas.height !== hh){
+    var w = window.innerWidth;
+    var hh = window.innerHeight;
+    var dpr = window.devicePixelRatio || 1;
+    if(canvas.width !== Math.round(w*dpr) || canvas.height !== Math.round(hh*dpr)){
       var old = canvas.toDataURL();
-      canvas.width = w; canvas.height = hh;
+      canvas.width = Math.round(w*dpr); canvas.height = Math.round(hh*dpr);
+      canvas.style.width = w + 'px'; canvas.style.height = hh + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.lineCap = 'round'; ctx.lineJoin = 'round';
       ctx.lineWidth = size;
       if(old && !canvas.dataset.cleared){
         var img = new Image();
-        img.onload = function(){ ctx.drawImage(img, 0, 0); };
+        img.onload = function(){ ctx.drawImage(img, 0, 0, w, hh); };
         img.src = old;
       }
     }
@@ -3203,8 +3207,15 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
   function move(e){
     if(!on || !drawing) return;
     var p = pos(e);
-    ctx.strokeStyle = (tool === 'eraser') ? '#ffffff' : color;
-    ctx.lineWidth = (tool === 'eraser') ? size*4 : size;
+    if(tool === 'eraser'){
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.strokeStyle = 'rgba(0,0,0,1)';
+      ctx.lineWidth = size*4;
+    } else {
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.strokeStyle = color;
+      ctx.lineWidth = size;
+    }
     ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke();
     last = p;
     e.preventDefault();
@@ -3226,6 +3237,7 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
     btn.textContent = on ? '🖍️ 圈划中' : '🖍️ 圈划';
     bar.classList.toggle('show', on);
     canvas.classList.toggle('active', on);
+    document.documentElement.classList.toggle('no-scroll', on);
     if(on){ resize(); }
   });
 
