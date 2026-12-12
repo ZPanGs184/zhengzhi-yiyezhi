@@ -252,7 +252,6 @@ li{margin:3px 0;}
 }
 
 .tabbar{position:sticky; top:0; z-index:49; background:var(--topbar); border-bottom:1px solid var(--line); display:flex; gap:6px; padding:8px 14px; flex-wrap:wrap;}
-.tabbar .hlbtn{flex:0 0 auto; padding:9px 12px;}
 .tabbar .tab{flex:1; border:1px solid var(--line); background:var(--card2); border-radius:8px; padding:9px 0; font-size:14px; font-weight:700; cursor:pointer; color:var(--sub); text-align:center;}
 .tabbar .tab.on{background:var(--red); color:#fff; border-color:var(--red);}
 .tabbar .tab.tj.on{background:#7a6fa0; border-color:#7a6fa0;}
@@ -281,18 +280,12 @@ li{margin:3px 0;}
 .step-text{font-size:14px; line-height:1.7;}
 
 
-/* 划重点 */
-.hl-user{background:rgba(255,213,79,.55); color:inherit; border-radius:3px; box-shadow:inset 0 0 0 1px rgba(255,170,0,.35);}
-.hlbtn{border:1px solid #e6a700; background:#fff3c4; border-radius:999px;
-  padding:4px 14px; font-size:13px; cursor:pointer; color:#7a5200; font-weight:700;}
-.hlbtn.on{background:#ffe08a; border-color:#e6a700; color:#5c3d00;}
-.hlbtn.clear{color:#a35c00; background:#fdf1e3; border-color:#d96c1a;}
 </style>
 </head>
 <body>
 <div class="topbar">
   <div>
-    <div class="title">27考研政治一页纸 · 记忆手册 <span style="font-size:12px;color:var(--red);font-weight:700;">v0.3.6</span></div>
+    <div class="title">27考研政治一页纸 · 记忆手册 <span style="font-size:12px;color:var(--red);font-weight:700;">v0.3.7</span></div>
     <div class="sub">选择题考点｜口诀全保留｜重点可自测 · 原书主编 澄潇宇</div>
   </div>
   <div class="filter" id="filters">
@@ -319,8 +312,6 @@ li{margin:3px 0;}
   <button class="tab" data-view="choice" onclick="switchView('choice')">📝 遴选题</button>
   <button class="tab tj" data-view="judge" onclick="switchView('judge')">⚖️ 判断题</button>
   <button class="tab" data-view="xiao4" onclick="switchView('xiao4')">🎯 肖四</button>
-  <button class="hlbtn" id="hlToggle" title="开启后点知识点文字划重点，再点取消">🖍️ 划重点</button>
-  <button class="hlbtn clear" id="hlClear" title="清除全部划记">🧹</button>
 </div>
 
 <div class="wrap" id="viewKnow">
@@ -3126,82 +3117,6 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
     var cs = allCards();
     for(var i=0;i<cs.length;i++) cs[i].classList.remove('open');
   });
-})();
-</script>
-<script>
-// ============ 荧光笔划重点 ============
-(function(){
-  var KEY = 'know_hl';
-  var mkOn = false;
-  var btn = document.getElementById('hlToggle');
-  var clearBtn = document.getElementById('hlClear');
-  var know = document.getElementById('viewKnow');
-  if(!btn || !know) return;
-
-  function candidates(){
-    return document.querySelectorAll('#viewKnow li, #viewKnow .k-body p, #viewKnow .mn, #viewKnow .bx, #viewKnow .sub-t');
-  }
-  function ensureIds(){
-    var els = candidates();
-    for(var i=0;i<els.length;i++){
-      if(els[i].getAttribute('data-mk') === null) els[i].setAttribute('data-mk', String(i));
-    }
-  }
-  function save(){
-    ensureIds();
-    var set = [];
-    know.querySelectorAll('.hl-user').forEach(function(el){
-      var id = el.getAttribute('data-mk');
-      if(id !== null) set.push(id);
-    });
-    try{ localStorage.setItem(KEY, JSON.stringify(set)); }catch(e){}
-  }
-  function restore(){
-    ensureIds();
-    var saved = [];
-    try{ saved = JSON.parse(localStorage.getItem(KEY) || '[]'); }catch(e){ saved = []; }
-    var map = {};
-    saved.forEach(function(id){ map[id] = 1; });
-    candidates().forEach(function(el){
-      if(map[el.getAttribute('data-mk')]) el.classList.add('hl-user');
-    });
-  }
-  function toggle(el){
-    if(el.classList.contains('hl-user')) el.classList.remove('hl-user');
-    else el.classList.add('hl-user');
-    save();
-  }
-
-  btn.addEventListener('click', function(e){
-    e.stopPropagation();
-    mkOn = !mkOn;
-    btn.classList.toggle('on', mkOn);
-    btn.textContent = mkOn ? '🖍️ 划重点中' : '🖍️ 划重点';
-    know.classList.toggle('mk-mode', mkOn);
-  });
-  clearBtn.addEventListener('click', function(e){
-    e.stopPropagation();
-    know.querySelectorAll('.hl-user').forEach(function(el){ el.classList.remove('hl-user'); });
-    try{ localStorage.removeItem(KEY); }catch(e){}
-  });
-
-  // 划重点模式下：点击候选块高亮/取消，不触发展开卡片或显示答案
-  document.addEventListener('click', function(e){
-    if(!mkOn) return;
-    var t = e.target;
-    if(!t || !know.contains(t)) return;
-    var el = t;
-    while(el && el !== know){
-      if(el.getAttribute && el.getAttribute('data-mk') !== null) break;
-      el = el.parentNode;
-    }
-    if(!el || el === know) return;
-    e.stopPropagation();
-    e.preventDefault();
-    toggle(el);
-  }, true);
-
-  restore();
 })();
 </script>
 <script>
