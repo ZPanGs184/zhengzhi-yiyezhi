@@ -304,7 +304,7 @@ html.no-scroll{overflow:hidden;}
 <body>
 <div class="topbar">
   <div>
-    <div class="title">27考研政治一页纸 · 记忆手册 <span style="font-size:12px;color:var(--red);font-weight:700;">v0.3.9</span></div>
+    <div class="title">27考研政治一页纸 · 记忆手册 <span style="font-size:12px;color:var(--red);font-weight:700;">v0.3.10</span></div>
     <div class="sub">选择题考点｜口诀全保留｜重点可自测 · 原书主编 澄潇宇</div>
   </div>
   <div class="filter" id="filters">
@@ -3169,6 +3169,7 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
   var size = 3;
   var drawing = false;
   var last = null;
+  var scrolling = false;
   var history = [];
 
   function resize(){
@@ -3200,12 +3201,23 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
   }
   function down(e){
     if(!on) return;
+    if(e.touches && e.touches.length >= 2){
+      drawing = false; last = null; scrolling = true;
+      return;
+    }
     drawing = true; last = pos(e);
     pushHist();
     e.preventDefault();
   }
   function move(e){
-    if(!on || !drawing) return;
+    if(!on) return;
+    if(e.touches && e.touches.length >= 2){
+      if(drawing){ drawing = false; last = null; }
+      scrolling = true;
+      return;
+    }
+    if(scrolling) return;
+    if(!drawing) return;
     var p = pos(e);
     if(tool === 'eraser'){
       ctx.globalCompositeOperation = 'destination-out';
@@ -3220,7 +3232,10 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
     last = p;
     e.preventDefault();
   }
-  function up(){ drawing = false; last = null; }
+  function up(e){
+    if(e.touches && e.touches.length > 0) return;
+    drawing = false; last = null; scrolling = false;
+  }
 
   canvas.addEventListener('mousedown', down);
   canvas.addEventListener('mousemove', move);
@@ -3228,6 +3243,7 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
   canvas.addEventListener('touchstart', down, {passive:false});
   canvas.addEventListener('touchmove', move, {passive:false});
   canvas.addEventListener('touchend', up);
+  canvas.addEventListener('touchcancel', up);
 
   // 开关
   btn.addEventListener('click', function(e){
@@ -3237,7 +3253,6 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
     btn.textContent = on ? '🖍️ 圈划中' : '🖍️ 圈划';
     bar.classList.toggle('show', on);
     canvas.classList.toggle('active', on);
-    document.documentElement.classList.toggle('no-scroll', on);
     if(on){ resize(); }
   });
 
