@@ -306,7 +306,7 @@ li{margin:3px 0;}
 <body>
 <div class="topbar">
   <div>
-    <div class="title">27考研政治一页纸 · 记忆手册 <span style="font-size:12px;color:var(--red);font-weight:700;">v0.3.13</span></div>
+    <div class="title">27考研政治一页纸 · 记忆手册 <span style="font-size:12px;color:var(--red);font-weight:700;">v0.3.14</span></div>
     <div class="sub">选择题考点｜口诀全保留｜重点可自测 · 原书主编 澄潇宇</div>
   </div>
   <div class="filter" id="filters">
@@ -2588,7 +2588,8 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
     if(randomMode){
       // 随机模式：记录随机序列 + 序列中的位置
       var idxInOrder = randomOrder.indexOf(curIndex);
-      randMap[pk] = {order: randomOrder.slice(), idx: idxInOrder >= 0 ? idxInOrder : 0};
+      var _ver = (randMap[pk] && randMap[pk].ver === 2) ? 2 : 0;
+      randMap[pk] = {order: randomOrder.slice(), idx: idxInOrder >= 0 ? idxInOrder : 0, ver: _ver};
       save();
       return;
     }
@@ -2627,6 +2628,29 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
       var t=a[i]; a[i]=a[j]; a[j]=t;
     }
     return a;
+  }
+  // 分层轮询：按专题分组后逐轮各取一题，保证各专题均匀出现（解决"只在大专题循环"）
+  function shuffleByCategory(pool){
+    var groups = {};
+    pool.forEach(function(idx){
+      var q = curList[idx];
+      var c = String(q.category !== undefined ? q.category : q.chapter);
+      if(!groups[c]) groups[c] = [];
+      groups[c].push(idx);
+    });
+    var catKeys = Object.keys(groups);
+    catKeys.forEach(function(c){ groups[c] = shuffle(groups[c]); });
+    catKeys = shuffle(catKeys);
+    var order = [];
+    var any = true;
+    while(any){
+      any = false;
+      for(var i=0;i<catKeys.length;i++){
+        var g = groups[catKeys[i]];
+        if(g.length){ order.push(g.shift()); any = true; }
+      }
+    }
+    return order;
   }
 
   function buildList(){
@@ -2846,15 +2870,16 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
         // 随机模式只从未做的题中抽取；若上次有保存的随机序列则恢复，否则重新洗牌
         var pk = posKey();
         var savedRand = randMap[pk];
-        if(savedRand && savedRand.order && savedRand.order.length){
+        if(savedRand && savedRand.order && savedRand.order.length && savedRand.ver === 2){
           randomOrder = savedRand.order.slice();
           var si = savedRand.idx;
           curIndex = (si !== undefined && si >= 0 && si < randomOrder.length) ? randomOrder[si] : randomOrder[0];
         } else {
           var pool = [];
           for(var pi=0; pi<curList.length; pi++){ if(!answered[key(curList[pi].id)]) pool.push(pi); }
-          randomOrder = shuffle(pool);
+          randomOrder = (curCat === 'all') ? shuffleByCategory(pool) : shuffle(pool);
           curIndex = randomOrder.length ? randomOrder[0] : (curList.length ? 0 : 0);
+          if(randomOrder.length){ randMap[pk] = {order: randomOrder.slice(), idx: 0, ver: 2}; save(); }
         }
         btn.classList.add('rand-on');
         btn.textContent = '🔀 随机中';
