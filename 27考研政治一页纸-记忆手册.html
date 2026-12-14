@@ -298,7 +298,7 @@ li{margin:3px 0;}
 .drawbar input[type=color]{width:30px; height:30px; border:none; padding:0; background:none; cursor:pointer;}
 .drawbar input[type=range]{width:70px;}
 .draw-wrap{position:relative;}
-#drawCanvas{position:absolute; left:0; top:0; z-index:20; pointer-events:none;
+#drawCanvas{position:fixed; left:0; top:0; z-index:900; pointer-events:none;
   touch-action:none; cursor:crosshair;}
 #drawCanvas.active{pointer-events:auto;}
 </style>
@@ -306,7 +306,7 @@ li{margin:3px 0;}
 <body>
 <div class="topbar">
   <div>
-    <div class="title">27考研政治一页纸 · 记忆手册 <span style="font-size:12px;color:var(--red);font-weight:700;">v0.3.12</span></div>
+    <div class="title">27考研政治一页纸 · 记忆手册 <span style="font-size:12px;color:var(--red);font-weight:700;">v0.3.13</span></div>
     <div class="sub">选择题考点｜口诀全保留｜重点可自测 · 原书主编 澄潇宇</div>
   </div>
   <div class="filter" id="filters">
@@ -3161,7 +3161,7 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
 
   var canvas = document.createElement('canvas');
   canvas.id = 'drawCanvas';
-  wrap.appendChild(canvas);
+  document.body.appendChild(canvas);
   var ctx = canvas.getContext('2d');
 
   var on = false;
@@ -3169,15 +3169,16 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
   var color = '#e64a19';
   var size = 3;
   var dpr = window.devicePixelRatio || 1;
+  if(dpr > 2) dpr = 2;
 
   var drawing = false;
-  var last = null;
+  var last = null;       // 当前笔画上一文档坐标点
   var scrolling = false;
-  var canvasRect = {left:0, top:0};
+  var pinch = null;      // 双指滚动基准 {cx, cy}
 
-  // 笔画数据（存坐标不存位图，撤销/清空用重放，彻底消除 toDataURL 卡顿）
-  var strokes = [];
+  var strokes = [];      // 笔画数组，每点存文档坐标
   var cur = null;
+  var rafPending = false;
 
   function clearCanvas(){
     ctx.setTransform(1,0,0,1,0,0);
@@ -3185,6 +3186,9 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
     ctx.setTransform(dpr,0,0,dpr,0,0);
     ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = size;
   }
+  // 文档坐标 → 视口坐标
+  function vx(x){ return x - window.scrollX; }
+  function vy(y){ return y - window.scrollY; }
   function drawStroke(s){
     var p = s.pts;
     if(!p || p.length < 1) return;
@@ -3192,8 +3196,8 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
     ctx.strokeStyle = (s.tool === 'eraser') ? 'rgba(0,0,0,1)' : s.color;
     ctx.lineWidth = (s.tool === 'eraser') ? s.size * 4 : s.size;
     ctx.beginPath();
-    ctx.moveTo(p[0].x, p[0].y);
-    for(var i = 1; i < p.length; i++) ctx.lineTo(p[i].x, p[i].y);
+    ctx.moveTo(vx(p[0].x), vy(p[0].y));
+    for(var i = 1; i < p.length; i++) ctx.lineTo(vx(p[i].x), vy(p[i].y));
     ctx.stroke();
   }
   function redrawAll(){
@@ -3201,9 +3205,13 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
     for(var i = 0; i < strokes.length; i++) drawStroke(strokes[i]);
     if(cur) drawStroke(cur);
   }
+  function scheduleRedraw(){
+    if(rafPending) return;
+    rafPending = true;
+    requestAnimationFrame(function(){ rafPending = false; redrawAll(); });
+  }
   function resize(){
-    var w = wrap.clientWidth;
-    var hh = wrap.scrollHeight;
+    var w = window.innerWidth, hh = window.innerHeight;
     var cw = Math.round(w * dpr), ch = Math.round(hh * dpr);
     if(canvas.width === cw && canvas.height === ch) return;
     canvas.width = cw; canvas.height = ch;
@@ -3212,16 +3220,17 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
   }
   function pos(e){
     var t = (e.touches && e.touches[0]) ? e.touches[0] : e;
-    return { x: t.clientX - canvasRect.left, y: t.clientY - canvasRect.top };
+    return { x: t.clientX + window.scrollX, y: t.clientY + window.scrollY };
   }
   function down(e){
     if(!on) return;
     if(e.touches && e.touches.length >= 2){
-      drawing = false; last = null; scrolling = true;
+      drawing = false; scrolling = true;
+      var a = e.touches[0], b = e.touches[1];
+      pinch = { cx: (a.clientX + b.clientX)/2, cy: (a.clientY + b.clientY)/2 };
       return;
     }
     resize();
-    canvasRect = canvas.getBoundingClientRect();
     last = pos(e);
     cur = { tool: tool, color: color, size: size, pts: [last] };
     drawing = true;
@@ -3230,8 +3239,13 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
   function move(e){
     if(!on) return;
     if(e.touches && e.touches.length >= 2){
-      if(drawing){ drawing = false; last = null; }
-      scrolling = true;
+      drawing = false;
+      if(scrolling && pinch){
+        var a = e.touches[0], b = e.touches[1];
+        var cx = (a.clientX + b.clientX)/2, cy = (a.clientY + b.clientY)/2;
+        window.scrollBy(pinch.cx - cx, pinch.cy - cy);
+        pinch.cx = cx; pinch.cy = cy;
+      }
       return;
     }
     if(scrolling) return;
@@ -3246,7 +3260,10 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
       ctx.strokeStyle = color;
       ctx.lineWidth = size;
     }
-    ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(vx(last.x), vy(last.y));
+    ctx.lineTo(vx(p.x), vy(p.y));
+    ctx.stroke();
     last = p;
     cur.pts.push(p);
     e.preventDefault();
@@ -3258,7 +3275,7 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
       if(strokes.length > 200) strokes.shift();
     }
     cur = null;
-    drawing = false; last = null; scrolling = false;
+    drawing = false; scrolling = false; pinch = null;
   }
 
   canvas.addEventListener('mousedown', down);
@@ -3301,13 +3318,16 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
   document.getElementById('drawColor').addEventListener('input', function(){ color = this.value; });
   document.getElementById('drawSize').addEventListener('input', function(){ size = +this.value; ctx.lineWidth = size; });
 
+  // 滚动时重绘（笔迹跟随内容）
+  window.addEventListener('scroll', scheduleRedraw, {passive:true});
+  window.addEventListener('resize', resize);
+
   var origSwitch = window.switchView;
   window.switchView = function(v){
     var r = origSwitch(v);
     if(v === 'know'){ setTimeout(resize, 50); }
     return r;
   };
-  window.addEventListener('resize', resize);
 })();
 </script>
 
