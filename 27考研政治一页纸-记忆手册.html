@@ -207,6 +207,9 @@ li{margin:3px 0;}
 #quizApp .qbtn.rand-on{background:var(--blue); color:#fff; border-color:var(--blue); font-weight:700; animation:qRandPulse 1.2s ease-in-out infinite;}
 @keyframes qRandPulse{0%,100%{box-shadow:0 0 0 0 rgba(59,130,246,.5);}50%{box-shadow:0 0 0 6px rgba(59,130,246,0);}}
 #quizApp .qbtn.active{background:var(--orange-bg); border-color:var(--orange); color:#9a4c12; font-weight:600;}
+#quizApp .qbtn.wrong-on{background:var(--blue); color:#fff; border-color:var(--blue); font-weight:700;}
+#quizApp .q-toggle{display:inline-flex; align-items:center; gap:5px; font-size:13px; color:var(--sub); cursor:pointer; user-select:none;}
+#quizApp .q-toggle input{accent-color:var(--blue);}
 .q-card{background:var(--card2); border:1px solid var(--line); border-radius:12px; padding:16px; margin-bottom:12px;}
 .q-meta{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:8px; font-size:12px; color:var(--sub);}
 .q-badge{font-weight:700; color:#fff; border-radius:4px; padding:1px 8px; font-size:11px;}
@@ -306,7 +309,7 @@ li{margin:3px 0;}
 <body>
 <div class="topbar">
   <div>
-    <div class="title">27考研政治一页纸 · 记忆手册 <span style="font-size:12px;color:var(--red);font-weight:700;">v0.3.17</span></div>
+    <div class="title">27考研政治一页纸 · 记忆手册 <span style="font-size:12px;color:var(--red);font-weight:700;">v0.3.18</span></div>
     <div class="sub">选择题考点｜口诀全保留｜重点可自测 · 原书主编 澄潇宇</div>
   </div>
   <div class="filter" id="filters">
@@ -2520,6 +2523,8 @@ document.addEventListener('click', function(e){
     <button class="qbtn primary" id="qShuffle">🔀 随机抽题</button>
     <button class="qbtn" id="qPrev">← 上一题</button>
     <button class="qbtn" id="qNext">下一题 →</button>
+    <button class="qbtn" id="qWrongReview">🔁 刷错题</button>
+    <label class="q-toggle" id="qWrongAutoToggle" title="刷错题时答对自动从错题本移除"><input type="checkbox" id="qWrongAutoRemove" checked> 答对移出</label>
     <button class="qbtn" id="qWrongList">📕 错题本 <span id="qWrongCount" style="color:var(--red);font-weight:700;"></span></button>
     <button class="qbtn" id="qStarList">⭐ 重点标记 <span id="qStarCount" style="color:var(--orange);font-weight:700;"></span></button>
     <button class="qbtn" id="qReset">🔄 重置进度</button>
@@ -10731,6 +10736,8 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
   var curCat = 'all';
   var randomMode = false;
   var randomOrder = [];
+  var wrongMode = false;         // 是否在刷错题模式
+  var wrongAutoRemove = true;    // 刷错题答对是否移出错题本
   var DB_VER = 3;  // 题库数据版本：数据增删时 +1，旧随机序列自动失效
   var answered = {};   // key -> {correct, selected}
   var starred = {};    // key -> true
@@ -10761,6 +10768,8 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
       if(s) starred = JSON.parse(s);
       if(p) posMap = JSON.parse(p);
       if(r) randMap = JSON.parse(r);
+      var wa = localStorage.getItem('quiz_wrong_auto');
+      if(wa !== null) wrongAutoRemove = (wa !== '0');
     }catch(e){}
   }
   load();
@@ -10935,6 +10944,52 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
     if(se) se.textContent = sc ? '('+sc+')' : '';
   }
 
+  // 进入刷错题：收集当前题库的错题作为刷题列表，并临时解除「已答」状态以便重答
+  function enterWrongReview(){
+    var d = data();
+    var wlist = [];
+    for(var i=0;i<d.length;i++){
+      var k = key(d[i].id);
+      if(answered[k] && answered[k].correct === false) wlist.push(d[i]);
+    }
+    if(!wlist.length){ alert('当前题库暂无错题'); return; }
+    // 临时解除已答状态（重答后按结果重新写回）
+    wlist.forEach(function(q){ delete answered[key(q.id)]; });
+    curList = wlist;
+    curIndex = 0;
+    randomMode = false; randomOrder = [];
+    wrongMode = true;
+    var btn = document.getElementById('qWrongReview');
+    if(btn){ btn.classList.add('wrong-on'); btn.textContent = '🔁 刷错题中（'+curList.length+'）'; }
+    save(); updateCounts(); render();
+  }
+  // 退出刷错题
+  function exitWrongReview(){
+    wrongMode = false;
+    var btn = document.getElementById('qWrongReview');
+    if(btn){ btn.classList.remove('wrong-on'); btn.textContent = '🔁 刷错题'; }
+  }
+  // 刷错题答完后：答对移出则从列表剔除，答对保留/答错则前进
+  function commitWrongReview(correct){
+    if(!wrongMode) return false;
+    if(correct && wrongAutoRemove){
+      curList.splice(curIndex, 1);
+      if(curIndex >= curList.length) curIndex = Math.max(0, curList.length - 1);
+    } else if(correct){
+      if(curIndex < curList.length - 1) curIndex++;
+    } else {
+      if(curIndex < curList.length - 1) curIndex++;
+    }
+    save(); updateCounts();
+    if(curList.length === 0){
+      document.getElementById('qBody').innerHTML = '<div class="q-empty">🎉 错题已全部刷完（答对的已移出）</div>';
+      exitWrongReview();
+      return true;
+    }
+    render();
+    return true;
+  }
+
   function showList(type){
     var panel = document.getElementById('qListPanel');
     var list = [];
@@ -10955,9 +11010,13 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
       var parts = k.split('_');
       var m = parts[0];
       var id = parseInt(parts[1]);
-      var d = m==='choice' ? CHOICE_DATA : TF_DATA;
       var q = null;
-      for(var i=0;i<d.length;i++){ if(d[i].id===id){ q=d[i]; break; } }
+      if(m==='choice'){
+        for(var i=0;i<CHOICE_DATA.length;i++){ if(CHOICE_DATA[i].id===id){ q=CHOICE_DATA[i]; break; } }
+        if(!q){ for(var j=0;j<KNOW_DATA.length;j++){ if(KNOW_DATA[j].id===id){ q=KNOW_DATA[j]; break; } } }
+      } else {
+        for(var i2=0;i2<TF_DATA.length;i2++){ if(TF_DATA[i2].id===id){ q=TF_DATA[i2]; break; } }
+      }
       if(!q) return;
 
       var meta;
@@ -11007,6 +11066,15 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
     return null;
   }
 
+  var waCb = document.getElementById('qWrongAutoRemove');
+  if(waCb){
+    waCb.checked = wrongAutoRemove;
+    waCb.addEventListener('change', function(){
+      wrongAutoRemove = waCb.checked;
+      try{ localStorage.setItem('quiz_wrong_auto', wrongAutoRemove ? '1' : '0'); }catch(e){}
+    });
+  }
+
   document.getElementById('quizApp').addEventListener('click', function(e){
     var t = e.target;
 
@@ -11017,7 +11085,7 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
       // 切换模式时同步显示/隐藏题库维度条
       var qBank = document.getElementById('qBank');
       if(qBank) qBank.style.display = (mode==='choice') ? '' : 'none';
-      curCat='all'; randomMode=false; randomOrder=[];
+      curCat='all'; randomMode=false; randomOrder=[]; exitWrongReview();
       document.getElementById('qListPanel').classList.remove('show');
       var sbMode = document.getElementById('qShuffle'); if(sbMode){ sbMode.classList.remove('rand-on'); sbMode.textContent='🔀 随机抽题'; }
       buildList(); restorePos(); renderChips(); render(); updateCounts();
@@ -11028,7 +11096,7 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
       bank = t.id==='bankSkill' ? 'skill' : 'know';
       document.getElementById('bankSkill').classList.toggle('on', bank==='skill');
       document.getElementById('bankKnow').classList.toggle('on', bank==='know');
-      curCat='all'; randomMode=false; randomOrder=[];
+      curCat='all'; randomMode=false; randomOrder=[]; exitWrongReview();
       document.getElementById('qListPanel').classList.remove('show');
       var sbBank = document.getElementById('qShuffle'); if(sbBank){ sbBank.classList.remove('rand-on'); sbBank.textContent='🔀 随机抽题'; }
       buildList(); restorePos(); renderChips(); render(); updateCounts();
@@ -11038,7 +11106,7 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
     var chip = findParent(t, 'q-chip');
     if(chip && chip.hasAttribute('data-cat')){
       curCat = chip.getAttribute('data-cat');
-      randomMode=false; randomOrder=[];
+      randomMode=false; randomOrder=[]; exitWrongReview();
       document.getElementById('qListPanel').classList.remove('show');
       var sbCat = document.getElementById('qShuffle'); if(sbCat){ sbCat.classList.remove('rand-on'); sbCat.textContent='🔀 随机抽题'; }
       buildList(); restorePos(); renderChips(); render();
@@ -11046,6 +11114,7 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
     }
 
     if(t.id==='qShuffle'){
+      exitWrongReview();
       buildList();
       randomMode = !randomMode;
       var btn = document.getElementById('qShuffle');
@@ -11086,6 +11155,11 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
       else curIndex++;
       savePos(); render(); return;
     }
+    if(t.id==='qWrongReview'){
+      if(wrongMode){ exitWrongReview(); buildList(); restorePos(); renderChips(); render(); updateCounts(); }
+      else { enterWrongReview(); }
+      return;
+    }
     if(t.id==='qWrongList'){ showList('wrong'); return; }
     if(t.id==='qStarList'){ showList('star'); return; }
     if(t.id==='qCloseList'){ document.getElementById('qListPanel').classList.remove('show'); return; }
@@ -11104,7 +11178,7 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
     }
     if(t.id==='qReset'){
       if(confirm('确定重置全部做题记录和标记吗？')){
-        answered={}; starred={}; tempSel={}; posMap={}; randMap={}; save();
+        answered={}; starred={}; tempSel={}; posMap={}; randMap={}; wrongMode=false; save();
         updateCounts(); render();
       }
       return;
@@ -11127,6 +11201,7 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
         answered[k] = {correct: correct, selected: sel.slice()};
         delete tempSel[k];
         save(); updateCounts();
+        if(wrongMode){ commitWrongReview(correct); return; }
         if(correct){ if(randomMode){ var mi = randomOrder.indexOf(curIndex); if(mi>=0 && mi<randomOrder.length-1){ curIndex = randomOrder[mi+1]; } } else if(curIndex < curList.length - 1){ curIndex++; } }
         savePos();
         render();
@@ -11145,6 +11220,7 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
           var singleCorrect = (letter===q2.answer);
           answered[k2] = {correct: singleCorrect, selected:[letter]};
           save(); updateCounts();
+          if(wrongMode){ commitWrongReview(singleCorrect); return; }
           if(singleCorrect){ if(randomMode){ var si = randomOrder.indexOf(curIndex); if(si>=0 && si<randomOrder.length-1){ curIndex = randomOrder[si+1]; } } else if(curIndex < curList.length - 1){ curIndex++; } }
           savePos();
           render();
@@ -11169,6 +11245,7 @@ var TF_CATS = {"1": "绝对化词", "2": "窄化词", "3": "时态词", "4": "�
         var correct = (val===(qq.correct?'正确':'错误'));
         answered[kk] = {correct: correct, selected:[val]};
         save(); updateCounts();
+        if(wrongMode){ commitWrongReview(correct); return; }
         if(correct){ if(randomMode){ var ji = randomOrder.indexOf(curIndex); if(ji>=0 && ji<randomOrder.length-1){ curIndex = randomOrder[ji+1]; } } else if(curIndex < curList.length - 1){ curIndex++; } }
         savePos();
         render();
